@@ -12,14 +12,16 @@ Why have two differnt indentation rules for two languages? It’s historical, th
 ## Braces
 
 Most C/C++ code looks like this:
-int foo(void)
-{  
-  if (bar) {  
-    baz();  
-  } else {  
-    frob();  
-  }  
-}  
+
+    int foo(void)
+    {  
+      if (bar) {  
+        baz();  
+      } else {  
+        frob();  
+      }  
+    }
+
 Open braces on the same line as the if/do/while/for statement, but newline for functions. else starts on the same line as the closing brace. Even one-line blocks are written as a block with braces.
 
 Avoid trailing whitespace.
@@ -28,14 +30,14 @@ Avoid trailing whitespace.
 
 * Eressea compiles on a lot of platforms and compilers. There was a time it ran on the Amiga and BeOS, and it has been compiled with SGI’s compiler, lcc-win32 and tcc. Today, Linux/gcc and Windows/VC are the most commonly used targets.
 * No warnings. Eressea compiles without warnings on all supported compilers.
-* always declare no-argument functions as int foo(void), never int foo();
+* always declare no-argument functions as `int foo(void)`, never `int foo()`;
 * libc is our standard, not glibc. Do not use unistd.h and their ilk. Look at platform.h if you’re missing a function that isn’t in the standard.
 
 ## Headers
 
 * include headers in alphabetical order.
 * do not include headers in other headers unless absolutely necessary
-* write header guards and #ifdef __cplusplus boilerplate
+* write header guards and `#ifdef __cplusplus` boilerplate
 * add the license blurb to every header
 
 ## Dependencies
@@ -48,4 +50,4 @@ Dependencies go only in one direction. Avoid circles. If you feel that you'd lik
 
 ## Names
 
-All symbol names (and comments) are in English. We avoid the use of CamelCase, and use underscores to delimit words, as in add_foo_to_bar.
+All symbol names (and comments) are in English. We avoid the use of CamelCase, and use underscores to delimit words, as in `add_foo_to_bar`.
