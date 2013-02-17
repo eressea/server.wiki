@@ -15,9 +15,6 @@ This repository relies heavily on the use of submodules, and it pulls in most of
     git clone git://github.com/eressea/server.git
     cd server
     git submodule update --init
-    mkdir Debug
-    cd Debug
-    cmake .. -DCMAKE_MODULE_PATH=$PWD/../cmake/Modules -DCMAKE_BUILD_TYPE=Debug
-    make all test
+    ./configure
 
 If you got this far and all went well, you have built a server (in the `Debug/server` subdirectory), and it will have passed some basic functionality tests.
