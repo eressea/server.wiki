@@ -17,4 +17,4 @@ This repository relies heavily on the use of submodules, and it pulls in most of
     git submodule update --init
     ./configure
 
-If you got this far and all went well, you have built a server (in the `Debug/server` subdirectory), and it will have passed some basic functionality tests.
+If you got this far and all went well, you have built a server (it is linked from the `game` subdirectory), and it will have passed some basic functionality tests.
