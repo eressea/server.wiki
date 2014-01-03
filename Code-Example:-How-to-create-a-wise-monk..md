@@ -32,7 +32,8 @@ function that I'm adding to the main script that executes the turn.
       -- give him intelligence:
       u:set_brain(run_wiseman)
     end
-    That was pretty simple, and the unit will now be created and show up in the reports of people who have a unit in [0,0]. The last line needs a bit more work, it defines a "brain" for our wise man, which we write as a separate function in lua. We want him to give an item to any magician that enters the region, unless that magician's faction already got one earlier.
+
+That was pretty simple, and the unit will now be created and show up in the reports of people who have a unit in [0,0]. The last line needs a bit more work, it defines a "brain" for our wise man, which we write as a separate function in lua. We want him to give an item to any magician that enters the region, unless that magician's faction already got one earlier.
     
     function run_wiseman(self):
       for u in self.region.units do
