@@ -8,3 +8,8 @@ First up, make sure you have the following software installed. This is the setup
 * [http://www.cmake.org/cmake/resources/software.html](CMake 2.8)
 * [http://windows.github.com/](Github for Windows)
 * [http://code.google.com/p/luaforwindows/](Lua for Windows)
+
+## CMake Configuration
+
+  CMAKE_MODULE_PATH PATH C:/Users/Enno/Documents/Eressea/server/cmake/Modules
+  CMAKE_PREFIX_PATH PATH C:/Users/Enno/Documents/GitHub/dependencies-win32
