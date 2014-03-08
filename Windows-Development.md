@@ -11,6 +11,6 @@ First up, make sure you have the following software installed. This is the setup
 
 ## CMake Configuration
 
-  CMAKE_MODULE_PATH PATH C:/Users/Enno/Documents/Eressea/server/cmake/Modules
-  CMAKE_PREFIX_PATH PATH C:/Users/Enno/Documents/GitHub/dependencies-win32
-  CMAKE_SUPPRESS_REGENERATION true
+* CMAKE_MODULE_PATH PATH C:/Users/Enno/Documents/Eressea/server/cmake/Modules
+* CMAKE_PREFIX_PATH PATH C:/Users/Enno/Documents/GitHub/dependencies-win32;c:/Program files (x86)/Lua/5.1
+* CMAKE_SUPPRESS_REGENERATION true
