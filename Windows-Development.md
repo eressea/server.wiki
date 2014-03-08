@@ -14,3 +14,10 @@ First up, make sure you have the following software installed. This is the setup
 * CMAKE_MODULE_PATH PATH C:/Users/Enno/Documents/Eressea/server/cmake/Modules
 * CMAKE_PREFIX_PATH PATH C:/Users/Enno/Documents/GitHub/dependencies-win32;c:/Program files (x86)/Lua/5.1
 * CMAKE_SUPPRESS_REGENERATION true
+
+
+## Problems
+
+### The procedure entry point gzdirect could not be located in the dynamic link library zlib1.dll. 
+
+You have more than one version of zlib1.dll on your system, and one of them is older than the one in dependencies-win32.
