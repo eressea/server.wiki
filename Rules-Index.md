@@ -4,5 +4,6 @@
 4. Major and minor actions.
 5. List of actions.
 6. Buildings.
+7. Ships.
 7. Combat resolution.
 8. History of Eressea.
