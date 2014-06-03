@@ -4,10 +4,10 @@ If you want to work with the source code on Windows, then that is possible! I wo
 
 First up, make sure you have the following software installed. This is the setup that I use, other software may also work, but I have not tried it.
 
-* Microsoft [http://www.visualstudio.com/products/visual-studio-express-vs](Visual Studio) 11.0 or higher (Express versions are fine)
-* [http://www.cmake.org/cmake/resources/software.html](CMake 2.8)
-* [http://windows.github.com/](Github for Windows)
-* [http://code.google.com/p/luaforwindows/](Lua for Windows)
+* Microsoft [Visual Studio](http://www.visualstudio.com/products/visual-studio-express-vs) 11.0 or higher (Express versions are fine)
+* [CMake 2.8](http://www.cmake.org/cmake/resources/software.html)
+* [Github for Windows](http://windows.github.com/)
+* [Lua for Windows](http://code.google.com/p/luaforwindows/)
 
 ## CMake Configuration
 
