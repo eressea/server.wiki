@@ -1,6 +1,6 @@
 # What is this?
 
-This repository contains an example server that uses the Eressea source code to simulate a world code-named "Arda". The repository is mainly meant as a starting point that you can clone your own server from which you would then extend to implement the game you want to make.
+This repository contains the server that runs the Eressea Play-by-Email game.
 
 # Prerequisites
 
