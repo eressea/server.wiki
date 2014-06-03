@@ -8,7 +8,7 @@ Eressea depends on a number of external libraries. On Ubuntu, this is the apt-ge
 
     sudo apt-get install git cmake gcc make libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
 
-# How to check out and build the Arda server
+# How to check out and build the server
 
 This repository relies heavily on the use of submodules, and it pulls in most of the code from those. The build system being used is cmake, which can create Makefiles on Unix, or Visual Studio project files on Windows. Here's how you clone and build the source on Ubuntu:
 
