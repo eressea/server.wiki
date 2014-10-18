@@ -1,35 +1,53 @@
-Prerequisites
-1. sudo apt-get install git cmake gcc make libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
+These instructions are for an Ubuntu Linux system.
 
-Downloading of Files
-1. git clone --recursive git://github.com/eressea/server.git
-2. git clone --recursive git://github.com/eressea/rules.git
-3. git clone --recursive git://github.com/eressea/echeck.git
+## Prerequisites
 
-Directory Structure
-1. Create “eressea” folder in Home
-2. Move server, rules, and echeck folders from Home into eressea/
-3. Rename server folder to git (git folder will contain original code)
+    sudo apt-get install git cmake gcc make libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
 
-Compile Code
-1. cd eressea/git
-2. ./configure
-3. export ERESSEA=$HOME/eressea
-4. s/build && s/runtests
-5. s/install
-6. ERESSEA=$HOME/eressea/ s/setup -g 5 -n -r e4
-	1. -g = ???
-	2. 5 =Represents the game number, replace with desired number
-	3. -n = ???
-	4. -r = ???
-	5. e4 = ???maybe ruleset?
-7. Navigate to eressea/server/bin
-8. cd eressea/server/bin
-9. Create a shortcut for “eressea” file and place it in eressea/game-5 folder
-10. Make sure to rename it to “eressea” after moving it
-11. Code is completely compiled, but still not ready for operation
+## Clone all the repositories
 
-Data (world) Creation
+If you have not cloned the repositories to your own github account, you can just clone the official repositories to get you started. The game will be located in an `eressea` folder inside your Home.
+
+    export ERESSEA=$HOME/eressea
+    mkdir $ERESSEA && cd $ERESSEA
+    git clone --recursive git://github.com/eressea/rules.git
+    git clone --recursive git://github.com/eressea/echeck.git
+    git clone --recursive git://github.com/eressea/server.git git
+    cd git
+    ./configure
+
+You may want to add the setting of the ERESSEA environment variable to your ~/.bash_aliases file, as it gets referenced by a lot of scripts later in the process. All future steps in this tutorial assume that this environment variable is set.
+
+## Compile Code
+
+1. compile, test and install the code:
+
+Eressea uses cmake to build the server executable, and there are some scripts to help with the commands. The `configure` script you ran earlier has already created the necessary Makefiles, so just build the code and test it. These scripts are executed from inside the ~/eressea/git/ directory.
+
+    cd $ERESSEA/git
+    s/build && s/runtests && s/install
+
+2. install the code and set up your game:
+
+This guide supports several running games installed side-by-side, running off of the same code. Games are numbered, and the game data will be in folders named game-1, game-2, ... under the eressea/ folder, alongside the server/ directory containing the compiled code. The latter is created by running the `install` script.
+
+    cd $ERESSEA/git
+    s/install
+    s/setup -g 1 -n -r e4
+
+The arguments for the setup scripts are somewhat important:
+    -g <number>   game identifier, creating game-1 in this example
+    -n            create a new eressea.ini configuration file (overwrite existing)
+    -r <name>     rule set name. Sets supported by default, are e2, e3, e4.
+
+1. Navigate to eressea/server/bin
+2. cd eressea/server/bin
+3. Create a shortcut for “eressea” file and place it in eressea/game-5 folder
+4. Make sure to rename it to “eressea” after moving it
+5. Code is completely compiled, but still not ready for operation
+
+## Data (world) Creation
+
 1. You can view scripts for world creation in eressea/server/scripts/tools/build-e{3,4}.lua
 	- These scripts are not ready to use, but for reference on how to create your own.
 2. Alternatively the long hand example below will allow you to manually create a data file
@@ -130,4 +148,3 @@ Data (world) Creation
 23. After getting your first reports the orders would go into eressea/game-5/orders.0/
 24. The next orders will go into eressea/game-5/orders.2 and then orders.3, orders.4, etc.
 25. The order.$turn folders need to be manually created after each turn.
-
