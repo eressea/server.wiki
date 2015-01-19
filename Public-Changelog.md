@@ -1,18 +1,20 @@
-# Public Changelog (work in progress)
+# Public Changelog (work in progress!)
 
 This is a log of changes that are relevant to users. Only the most important changes are listed. There is a [[German version|Liste der Änderungen]].
 
-## Version 3.4
+## Version 3.4 (effective DD-MM-YYYY, turn AAA/BBB/CCC for E2/E3/Deveron)
 
 ### Most important changes
+
 - German orders should use the imperative form, that is ARBEITE, BEFÖRDERE, VERGISS. Some orders (still) have no imperative form: ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH, NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old version (ARBEITEN, BEFÖRDERUNG, VERGESSE) still works, but this might change in future versions.
 - PROMOTE has been shifted to another position in the sequence of orders. It is now just after RECRUIT, but before PAY NOT and before paying building maintenance.
-- **PLEASE VERIFY** Region owners now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. You can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region at once.
+- **PLEASE VERIFY** Region owners (in E3 and Deveron, not E2) now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. You can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region at once.
 - DESTROY is now a long order.
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 
 
 ### Further changes and fixes
+
 - messages for the duration of magic paths have been corrected
 - Monsters don't have cryptic names any more.
 - Enemies revived by post combat spells keep their gear.
@@ -20,8 +22,13 @@ This is a log of changes that are relevant to users. Only the most important cha
 - There will be a region message for empty buildings.
 - many, many minor bug fixes, code improvements, and tests
 
+
+### Complete list of commits
+
 > git log  upstream/version-3-4 ^upstream/version-3-3
+
 **DONE:**
+
      7682d7f Merge pull request #105 from eressea/revert-103-cursefix
      2907560 Revert "fix messages for magic streets and good/bad dreams"
      e75ff86 Merge pull request #103 from stm2/cursefix
@@ -95,7 +102,9 @@ This is a log of changes that are relevant to users. Only the most important cha
      5cdc85f start to get rid of getstrtoken(), which uses an internal static buffer and causes horrible bugs when called multiple times.
      0b58ca9 try to handle more potential errors
      c70676c Merge branch 'version-3-3'
+
 **TODO:**
+
     e04d002 Merge pull request #87 from badgerman/master
     4097e43 DESCRIBE would crash if not given a description. Added a test for DESCRIBE UNIT.
     921e570 Merge pull request #86 from badgerman/master
