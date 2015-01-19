@@ -4,81 +4,98 @@ This is a log of changes that are relevant to users. Only the most important cha
 
 ## Version 3.4
 
-> git log  upstream/version-3-4 ^upstream/version-3-3
+### Most important changes
+- German orders should use the imperative form, that is ARBEITE, BEFÖRDERE, VERGISS. Some orders (still) have no imperative form: ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH, NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old version (ARBEITEN, BEFÖRDERUNG, VERGESSE) still works, but this might change in future versions.
+- PROMOTE has been shifted to another position in the sequence of orders. It is now just after RECRUIT, but before PAY NOT and before paying building maintenance.
+- **PLEASE VERIFY** Region owners now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. You can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region at once.
+- DESTROY is now a long order.
+- The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 
-    7682d7f Merge pull request #105 from eressea/revert-103-cursefix
-    2907560 Revert "fix messages for magic streets and good/bad dreams"
-    e75ff86 Merge pull request #103 from stm2/cursefix
-    05d4c80 corrected good dreams message
-    1946db1 magic path warning was wrong way round
-    b7e42ab Merge branch 'version-3-3' into version-3-4
-    9bfae26 fix s/runtests on gelbbaer
-    8a032eb Merge branch 'version-3-4' of github.com:eressea/server into version-3-4
-    b17900e Merge pull request #100 from badgerman/version-3-4
-    29fc0fe preview build script checks for a branch to build from (in build/.preview) fix int to bool conversions
-    9218ecf build previews from the 3.4 branch
-    d3524b9 do not write reports from tests
-    04bbec2 turns out that set_param with null should remove the setting.
-    eb5c912 Merge pull request #96 from badgerman/bug-1882
-    3db403d functional test for GROW/BREED horses (Bug 1886)
-    90dd700 BREED/PLANT/GROW are technically the same command, merge them. The new parser makes this easy.
-    0aa002a Functional test for bug 1882: Verify that COMBAT/FIGHT/KÄMPFE have the desired effect.
-    eed26ed Merge pull request #95 from badgerman/master
-    14b1a16 when tests are modifying important global state, they should reset it in teardown. TODO: actually, they probably should not modify state in the first place.
+
+### Further changes and fixes
+- messages for the duration of magic paths have been corrected
+- Monsters don't have cryptic names any more.
+- Enemies revived by post combat spells keep their gear.
+- Volcano outbreaks are reported correctly in neighboring regions.
+- There will be a region message for empty buildings.
+- many, many minor bug fixes, code improvements, and tests
+
+> git log  upstream/version-3-4 ^upstream/version-3-3
+**DONE:**
+     7682d7f Merge pull request #105 from eressea/revert-103-cursefix
+     2907560 Revert "fix messages for magic streets and good/bad dreams"
+     e75ff86 Merge pull request #103 from stm2/cursefix
+     05d4c80 corrected good dreams message
+     1946db1 magic path warning was wrong way round
+     b7e42ab Merge branch 'version-3-3' into version-3-4
+     9bfae26 fix s/runtests on gelbbaer
+     8a032eb Merge branch 'version-3-4' of github.com:eressea/server into version-3-4
+     b17900e Merge pull request #100 from badgerman/version-3-4
+     29fc0fe preview build script checks for a branch to build from (in build/.preview) fix int to bool conversions
+     9218ecf build previews from the 3.4 branch
+     d3524b9 do not write reports from tests
+     04bbec2 turns out that set_param with null should remove the setting.
+     eb5c912 Merge pull request #96 from badgerman/bug-1882
+     3db403d functional test for GROW/BREED horses (Bug 1886)
+     90dd700 BREED/PLANT/GROW are technically the same command, merge them. The new parser makes this easy.
+     0aa002a Functional test for bug 1882: Verify that COMBAT/FIGHT/KÄMPFE have the desired effect.
+     eed26ed Merge pull request #95 from badgerman/master
+     14b1a16 when tests are modifying important global state, they should reset it in teardown. TODO: actually, they probably should not modify state in the first place.
     be6d2c5 Merge pull request #94 from badgerman/master
-    4ed469c do not try setting luxury demand on oceans. add some old E3 tests, disable those that have rotted.
-    66ba288 type in spell description (bug 2061). https://bugs.eressea.de/view.php?id=2061
-    64ac0ae Merge pull request #93 from badgerman/master
-    b713f65 Merge branch 'master' of github.com:badgerman/eressea
-    b29a99f memory leak in special_directions.
-    f1c6d35 unused variable, gcc complains
-    9453aff fix running game-specific tests for E3, add them to the test suite.
-    db08338 avoid fix_demand hitting an endless loop, kill bad use of static variables.
-    5e10bc4 wait, no. tests did not pass when that change was made (for good reason, I assume).
-    f524f23 superfluous semicolons and other small stuff. missing strings are an error, not a warning.
-    e8ad542 more thorough cleanup of tokens.
-    3b5653b all good tests cleanup after themselves.
-    6abe180 free spellbooks correctly.
-    e9c3a00 it sucks that get_translations sometimes returns tokens, and sometimes critbit_trees. How is anyone supposed to free that correctly?
-    2fbb041 at_deprecated was causing a small memory leak.
-    c39be8d more casual leak removal.
-    80be0a8 I broke the Lua tests, must initialize resources in eressea.free_game binding
-    e04a541 do not initialize resources in test_cleanup, that makes no sense.
-    0566dca Merge branch 'master' of github.com:badgerman/eressea
-    2289832 properly free items at cleanup.
-    9f09b9b fixed memory leaks in tests, thanks to valgrind
-    a55cb13 make valgrind happy when running tests (cleanup)
-    49a77cd plug some more memory leaks.
-    89ce04a this obviously cannot be const, then. fix the build.
-    077a0ae plug some new memory leaks
-    95ab282 avoid running over the array of locales in order.c when re-creating locales for tests.
-    43351e0 parsing needs to return a static buffer if it has no argument
-    6ffec70 Merge branch 'master' of github.com:eressea/server
-    f8fd0be Merge pull request #92 from badgerman/master
-    335f37a clarify some parsing code that valgrind complains about.
-    880b965 Merge branch 'version-3-3'
-    975b930 Merge branch 'version-3-3'
-    f1008fa fix floating point exception.
-    108a909 kill gc_add and gc_done, they were terrible ideas.
-    4e94a95 remove dead code, move weight(unit) to unit.c
-    901c70e config cleanup contd. createunit => create_unit, everywhere. make_undead_unit in zombies.c
-    4bb6587 shipspeed should be in ship.c, not in config.c
-    14bb27d Merge pull request #91 from badgerman/master
-    4f962ae remove dead code
-    000bdeb Merge remote-tracking branch 'eressea/master'
-    45cb6f0 Merge pull request #90 from CTD1/Destroy
-    3e4973d kill the unused EnhancedQuit feature, reducing the potential use of at_object by one more situation.
-    ea035ac convert float values in at_object to integer where it makes sense. this feature is only used for the embassy_muschel turn, and I am tempted to kill it entirely.
-    67881df parsing tokens when buffer is too small - skip the entire token. now with tests.
-    78c03f8 Zerstöre als langer Befehl
-    1ba7248 Merge pull request #88 from badgerman/parser-static-removal
-    b27491e move atoip out of config (small helper) and test it. remove some unnecessary variables from laws.c
-    5ebf05f additional tests for the parser. move more parsing code out of config.c
-    c8b9044 rename to gettoken, use more widely, add a basic test.
-    870d800 more getstrtoken() removal. remove obsolete argument to checkpasswd().
-    5cdc85f start to get rid of getstrtoken(), which uses an internal static buffer and causes horrible bugs when called multiple times.
-    0b58ca9 try to handle more potential errors
-    c70676c Merge branch 'version-3-3'
+     4ed469c do not try setting luxury demand on oceans. add some old E3 tests, disable those that have rotted.
+     66ba288 type in spell description (bug 2061). https://bugs.eressea.de/view.php?id=2061
+     64ac0ae Merge pull request #93 from badgerman/master
+     b713f65 Merge branch 'master' of github.com:badgerman/eressea
+     b29a99f memory leak in special_directions.
+     f1c6d35 unused variable, gcc complains
+     9453aff fix running game-specific tests for E3, add them to the test suite.
+     db08338 avoid fix_demand hitting an endless loop, kill bad use of static variables.
+     5e10bc4 wait, no. tests did not pass when that change was made (for good reason, I assume).
+     f524f23 superfluous semicolons and other small stuff. missing strings are an error, not a warning.
+     e8ad542 more thorough cleanup of tokens.
+     3b5653b all good tests cleanup after themselves.
+     6abe180 free spellbooks correctly.
+     e9c3a00 it sucks that get_translations sometimes returns tokens, and sometimes critbit_trees. How is anyone supposed to free that correctly?
+     2fbb041 at_deprecated was causing a small memory leak.
+     c39be8d more casual leak removal.
+     80be0a8 I broke the Lua tests, must initialize resources in eressea.free_game binding
+     e04a541 do not initialize resources in test_cleanup, that makes no sense.
+     0566dca Merge branch 'master' of github.com:badgerman/eressea
+     2289832 properly free items at cleanup.
+     9f09b9b fixed memory leaks in tests, thanks to valgrind
+     a55cb13 make valgrind happy when running tests (cleanup)
+     49a77cd plug some more memory leaks.
+     89ce04a this obviously cannot be const, then. fix the build.
+     077a0ae plug some new memory leaks
+     95ab282 avoid running over the array of locales in order.c when re-creating locales for tests.
+     43351e0 parsing needs to return a static buffer if it has no argument
+     6ffec70 Merge branch 'master' of github.com:eressea/server
+     f8fd0be Merge pull request #92 from badgerman/master
+     335f37a clarify some parsing code that valgrind complains about.
+     880b965 Merge branch 'version-3-3'
+     975b930 Merge branch 'version-3-3'
+     f1008fa fix floating point exception.
+     108a909 kill gc_add and gc_done, they were terrible ideas.
+     4e94a95 remove dead code, move weight(unit) to unit.c
+     901c70e config cleanup contd. createunit => create_unit, everywhere. make_undead_unit in zombies.c
+     4bb6587 shipspeed should be in ship.c, not in config.c
+     14bb27d Merge pull request #91 from badgerman/master
+     4f962ae remove dead code
+     000bdeb Merge remote-tracking branch 'eressea/master'
+     45cb6f0 Merge pull request #90 from CTD1/Destroy
+     3e4973d kill the unused EnhancedQuit feature, reducing the potential use of at_object by one more situation.
+     ea035ac convert float values in at_object to integer where it makes sense. this feature is only used for the embassy_muschel turn, and I am tempted to kill it entirely.
+     67881df parsing tokens when buffer is too small - skip the entire token. now with tests.
+     78c03f8 Zerstöre als langer Befehl
+     1ba7248 Merge pull request #88 from badgerman/parser-static-removal
+     b27491e move atoip out of config (small helper) and test it. remove some unnecessary variables from laws.c
+     5ebf05f additional tests for the parser. move more parsing code out of config.c
+     c8b9044 rename to gettoken, use more widely, add a basic test.
+     870d800 more getstrtoken() removal. remove obsolete argument to checkpasswd().
+     5cdc85f start to get rid of getstrtoken(), which uses an internal static buffer and causes horrible bugs when called multiple times.
+     0b58ca9 try to handle more potential errors
+     c70676c Merge branch 'version-3-3'
+**TODO:**
     e04d002 Merge pull request #87 from badgerman/master
     4097e43 DESCRIBE would crash if not given a description. Added a test for DESCRIBE UNIT.
     921e570 Merge pull request #86 from badgerman/master
