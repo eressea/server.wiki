@@ -1,85 +1,140 @@
+# Changes in earlier versions (incomplete)
 
-## Version 3.3
+## Version 3.3 (build 685)
+
+ * fix astral space vortex
+ * monsters may attack again
+ * Demons do not suddenly turn into goblins any more (https://bugs.eressea.de/view.php?id=1981).
+ * CRs now include a tag with the exact build number of the server
+
+## Version 3.2 (build 684)
+
+* no major changes
+
+## Version 3.1 (build 683)
+
+* monster attack chance disabled
+* monster attacks restored
+* monsters don't attack units in buildings
+
+### Build 682
+
+* region owners now pay maintenance for lighthouse and get the report if there is no unit in the lighthouse  (not active yet)
+
+### Build 681
+
+* FOLLOW SHIP is a short(-ish) order now
+* fixed PIRACY
+* lighthouse reduces drift chance to 0
+* change unit order for VERLASSE/GIB KOMMANDO
+* fixed RESERVE ALL
+
+### Build 680
+
+* fixed resist magic spell ("Schutzzauber")
+
+### Build 679
+
+* units keep their own stuff when reserving
+
+### Build 678
+
+* fix fleeing units getting control of castles
+
+### Build 677
+
+* fix iron and stone golems
+
+### Build 676
+
+* fix guards stopping enemies
+
+### Build 675
+
+* display build number in CR
+
+
+## Complete list of commits
 
   > git log  upstream/version-3-3 ^9e81de406bec3dccf75a5c5b7f0d48054965b6c3 --pretty=oneline --abbrev-commit
 
-    95d0b2a add current version of processing scripts fix a crash in checkpasswd
-    50aa3cc backup with orders after the turn is done
-    df3ce11 limit eternath gates to 1-person units, avoid crash
-    786f5e8 backup the correct turn
-    c98447b check for lockfile before running
-    ded6cf1 check for reports.txt before trying to send reports
-    1a888b4 fix lockfile handling by the cron
-    b4e13b7 segmentation fault caused by free'ing battles twice
-    f720525 add a script to pull a branch and update submodules
-    9334677 make tests more valgrind-friendly by not leaking memory
-    1864d1f backup correctly after each turn
-    e5d5376 lock files to prevent accidents. preview will only run if the turn worked out. cannot accidentally run in the game directory.
-    1a1ffd0 build number update
-    01a5c19 Merge pull request #63 from badgerman/version-3-3
-    3324ced Print the full version number in the CR.
-    87eb206 fix permissions on build script
-    06d5175 add travis build script to branch
-    c046019 add travis configuration to branch
-    13b443e fix crash (null pointer in make_cmd)
-    1556c07 fix a crash when missing a token
-    dc7cbd8 fix the quit command, asserting the wrong keyword (probably copypasta).
-    f3e54e1 fix a crash when selling nothing. build 687
-    adcd4ec increase build number.
-    79c8c4a fix a crash when testing for the RESHOW ANY command. E2 crashed when no parameter was given.
-    6c2429c Version 3.3 released, build 685
-    139ff04 fix compilation warning on gcc.
-    6873074 fix astral space special direction, vortex (translation issue).
-    cbf9bb8 fix qsort in wormhole code. pointers are hard.
-    3e829e2 support for itoab with smaller bases and larger numbers.
-    8432a63 guess the ERESSEA environment if it is missing
-    74582ae fix remaining getstrtoken uses without null-check.
-    a5961d0 Merge branch 'master' of github.com:eressea/server
-    da42fea do not need bash
-    8b19d51 Merge branch 'master' of github.com:eressea/server
-    7f0fdd1 added a test for a purely hypopthetical problem (issue 2032) in keyword parsing.
-    d9e5357 Merge pull request #33 from CTD1/Monster
-    b761cb5 Merge branch 'master' of https://github.com/eressea/server
-    54cf4f4 Merge branch 'version-3-2'
-    2875fdd Fixing Monsters
-    37c459c Merge remote-tracking branch 'upstream/master'
-    cf1f397 cleaning out config.c, there is too much code in there. rules should be in their own modules. here: upkeep is a concept all by itself, should have its own tests, etc. movement code should be in move.c. cleaning up some superfluous include directives.
-    ae9ed99 fixing linux build
-    e9abfc0 peasant blood should not have ill effects on non-demon units that are empty. This fixes http://bugs.eressea.de/view.php?id=1981
-    c0230d2 In the game, there is only ever one special direction, and it is for the astral space. less XML, more code. cleaning up the special direction parsing a bit.
-    932a615 refactoring: special directions into their own file (vortex.c). moving spells.c out of spells. figured that movewhere should be in move.c
-    ecaeba3 add a test for the vortex special direction before touching that code.
-    a9a0455 reorganized directory structure. flattening the directory structure, moving some modules to the src/ directory. making stealth a separate file, under test. more tests for some stuff.
-    d435c13 adding more tests. test for build() test for scale_number() update submodules
-    b321385 Merge remote-tracking branch 'origin/Bug-1525-and-1872'
-    2ceeb0b fix errors that gcc finds
-    2211111 Remove a German-only piece of text, to reduce the footprint of fleets in the report a little. Fix English score message in NR. Small fixes to meet Visual Studio warning level 4.
-    e87b1cf an experiment to have deterministic sort order for known factions in the report.
-    a303795 fix a bug in the escape_string function. remove static return variable from escape_string. add test coverage.
-    920902f replace resource_type::_name array with a single string.
-    4c00777 make race::_name a string, not an array of strings. add a test for rc_name.
-    de5ef3f Merge branch 'master' of https://github.com/eressea/server
-    7d17caf simple tests for build(). cleaning up the code to give it a common setup function. change the golem code to use flag, not hard-coded race. unify the golems, make code more readable, kill a block of unused code.
-    a1a810a segmentation fault
-    1c069da segmentation fault caused by new getstrtoken semantics
-    86c2096 use full path to preview script from cron.
-    5befbad Merge branch 'version-3-1'
-    9db6826 remove unused static function, fix missing include for gcc.
-    ad903e8 Merge branch 'master' of github.com:badgerman/eressea
-    b458c88 Merge branch 'master' of github.com:eressea/server
-    808f343 make getstrtoken() return null at EOL, kill init_tokens. init_order all the things! added a bunch of new assertions to cover for oversights. added some new tests for order parsing.
-    ee2363a use init_order, it is better than the init_tokens+skip_token pattern. test for new_units. additional testing for init_order (renamed from init_command)and init_tokens. fixed a memory access error when kwd==NOKEYWORD.
-    6b14eae Merge remote-tracking branch 'eressea/master'
-    beacb85 fix MAKE TEMP, for real this time. I hate skip_token and all that stuff.
-    e9ccc24 make previews always build from master
-    dea20e9 New pre-release.
-    fd46b25 Merge branch 'version-3-0'
-    cc0b0ad added a test for addfaction. removing struct player, since it is not in use.
-    73d3980 Merge pull request #29 from badgerman/master
-    7b8deee fixing my local checkout, I found some changes?
-    acfe72f add a test for get_monsters(). I want to make sure I don't break this in the future.
-    e69fb78 Monster attackieren keine Einheiten in Gebäuden.
-    3fde10d Configurable monster attack chance, default to 40%. E3 chance to attack is only 10%.
+     95d0b2a add current version of processing scripts fix a crash in checkpasswd
+     50aa3cc backup with orders after the turn is done
+     df3ce11 limit eternath gates to 1-person units, avoid crash
+     786f5e8 backup the correct turn
+     c98447b check for lockfile before running
+     ded6cf1 check for reports.txt before trying to send reports
+     1a888b4 fix lockfile handling by the cron
+     b4e13b7 segmentation fault caused by free'ing battles twice
+     f720525 add a script to pull a branch and update submodules
+     9334677 make tests more valgrind-friendly by not leaking memory
+     1864d1f backup correctly after each turn
+     e5d5376 lock files to prevent accidents. preview will only run if the turn worked out. cannot accidentally run in the game directory.
+     1a1ffd0 build number update
+     01a5c19 Merge pull request #63 from badgerman/version-3-3
+     3324ced Print the full version number in the CR.
+     87eb206 fix permissions on build script
+     06d5175 add travis build script to branch
+     c046019 add travis configuration to branch
+     13b443e fix crash (null pointer in make_cmd)
+     1556c07 fix a crash when missing a token
+     dc7cbd8 fix the quit command, asserting the wrong keyword (probably copypasta).
+     f3e54e1 fix a crash when selling nothing. build 687
+     adcd4ec increase build number.
+     79c8c4a fix a crash when testing for the RESHOW ANY command. E2 crashed when no parameter was given.
+     6c2429c Version 3.3 released, build 685
+     139ff04 fix compilation warning on gcc.
+     6873074 fix astral space special direction, vortex (translation issue).
+     cbf9bb8 fix qsort in wormhole code. pointers are hard.
+     3e829e2 support for itoab with smaller bases and larger numbers.
+     8432a63 guess the ERESSEA environment if it is missing
+     74582ae fix remaining getstrtoken uses without null-check.
+     a5961d0 Merge branch 'master' of github.com:eressea/server
+     da42fea do not need bash
+     8b19d51 Merge branch 'master' of github.com:eressea/server
+     7f0fdd1 added a test for a purely hypopthetical problem (issue 2032) in keyword parsing.
+     d9e5357 Merge pull request #33 from CTD1/Monster
+     b761cb5 Merge branch 'master' of https://github.com/eressea/server
+     54cf4f4 Merge branch 'version-3-2'
+          2875fdd Fixing Monsters
+     37c459c Merge remote-tracking branch 'upstream/master'
+     cf1f397 cleaning out config.c, there is too much code in there. rules should be in their own modules. here: upkeep is a concept all by itself, should have its own tests, etc. movement code should be in move.c. cleaning up some superfluous include directives.
+     ae9ed99 fixing linux build
+     e9abfc0 peasant blood should not have ill effects on non-demon units that are empty. This fixes http://bugs.eressea.de/view.php?id=1981
+     c0230d2 In the game, there is only ever one special direction, and it is for the astral space. less XML, more code. cleaning up the special direction parsing a bit.
+     932a615 refactoring: special directions into their own file (vortex.c). moving spells.c out of spells. figured that movewhere should be in move.c
+     ecaeba3 add a test for the vortex special direction before touching that code.
+     a9a0455 reorganized directory structure. flattening the directory structure, moving some modules to the src/ directory. making stealth a separate file, under test. more tests for some stuff.
+     d435c13 adding more tests. test for build() test for scale_number() update submodules
+     b321385 Merge remote-tracking branch 'origin/Bug-1525-and-1872'
+     2ceeb0b fix errors that gcc finds
+     2211111 Remove a German-only piece of text, to reduce the footprint of fleets in the report a little. Fix English score message in NR. Small fixes to meet Visual Studio warning level 4.
+     e87b1cf an experiment to have deterministic sort order for known factions in the report.
+     a303795 fix a bug in the escape_string function. remove static return variable from escape_string. add test coverage.
+     920902f replace resource_type::_name array with a single string.
+     4c00777 make race::_name a string, not an array of strings. add a test for rc_name.
+     de5ef3f Merge branch 'master' of https://github.com/eressea/server
+     7d17caf simple tests for build(). cleaning up the code to give it a common setup function. change the golem code to use flag, not hard-coded race. unify the golems, make code more readable, kill a block of unused code.
+     a1a810a segmentation fault
+     1c069da segmentation fault caused by new getstrtoken semantics
+     86c2096 use full path to preview script from cron.
+     5befbad Merge branch 'version-3-1'
+     9db6826 remove unused static function, fix missing include for gcc.
+     ad903e8 Merge branch 'master' of github.com:badgerman/eressea
+     b458c88 Merge branch 'master' of github.com:eressea/server
+     808f343 make getstrtoken() return null at EOL, kill init_tokens. init_order all the things! added a bunch of new assertions to cover for oversights. added some new tests for order parsing.
+     ee2363a use init_order, it is better than the init_tokens+skip_token pattern. test for new_units. additional testing for init_order (renamed from init_command)and init_tokens. fixed a memory access error when kwd==NOKEYWORD.
+     6b14eae Merge remote-tracking branch 'eressea/master'
+     beacb85 fix MAKE TEMP, for real this time. I hate skip_token and all that stuff.
+     e9ccc24 make previews always build from master
+     dea20e9 New pre-release.
+     fd46b25 Merge branch 'version-3-0'
+     cc0b0ad added a test for addfaction. removing struct player, since it is not in use.
+      73d3980 Merge pull request #29 from badgerman/master
+     7b8deee fixing my local checkout, I found some changes?
+     acfe72f add a test for get_monsters(). I want to make sure I don't break this in the future.
+        e69fb78 Monster attackieren keine Einheiten in Gebäuden.
+        3fde10d Configurable monster attack chance, default to 40%. E3 chance to attack is only 10%.
     bc1a762 Merge branch 'master' of https://github.com/eressea/server
     01f35a2 static code analysis results
     408febe Merge branch 'master' of github.com:eressea/server
@@ -94,19 +149,19 @@
     ee20269 Kleiner Fix bei den Regionen
 
 
-## Version 3.2
+## Version 3.2 (build 684)
 
   > git log 9e81de406bec3dccf75a5c5b7f0d48054965b6c3 ^7b3a3815008e9c7aaa01dcac7ef59a04ff05384a --pretty=oneline --abbrev-commit
 
-    9e81de4 version 3.2 remove regatta plane, it crashes all of a sudden. why is there a use of init_order here? that is a future feature.
-    2246ce9 segmentation fault caused by new getstrtoken semantics
-    87720c2 segmentation fault
-    f1d78b4 fix null-pointer crash.
-    b2dc6a3 fix MAKE TEMP, for real this time. I hate skip_token and all that stuff.
-    1dcb14c Revert "silver has a weight of 1: http://bugs.eressea.de/view.php?id=2013"
-    8d30d73 fix preview script sending to testers.txt
-    a84e628 Repair MAKE, which broke when I changed MAKE TEMP. You can now also write MAKETEMP as one word, and we treat it that way. Added unit test coverage for MAKE order parsing.
-    aed64a7 cut the number of allocations for order-data in half. started writing a test file for orders.
+     9e81de4 version 3.2 remove regatta plane, it crashes all of a sudden. why is there a use of init_order here? that is a future feature.
+     2246ce9 segmentation fault caused by new getstrtoken semantics
+     87720c2 segmentation fault
+     f1d78b4 fix null-pointer crash.
+     b2dc6a3 fix MAKE TEMP, for real this time. I hate skip_token and all that stuff.
+     1dcb14c Revert "silver has a weight of 1: http://bugs.eressea.de/view.php?id=2013"
+     8d30d73 fix preview script sending to testers.txt
+     a84e628 Repair MAKE, which broke when I changed MAKE TEMP. You can now also write MAKETEMP as one word, and we treat it that way. Added unit test coverage for MAKE order parsing.
+     aed64a7 cut the number of allocations for order-data in half. started writing a test file for orders.
 
 
 ## Version 3.1
@@ -438,40 +493,3 @@
     115d3a8 some specialized equipment
     fa25636 eliminate kill_nonstarters
 
-#### prior to 3.1
-* RESERVE ALL works
-* FOLLOW SHIP is a short(-ish) order now, just like FOLLOW UNIT
-
-### Hotfixes
-* CR now contains a version number
-* various stability issues
-### Changes
-
-## Version 3.3.685
-* fix astral space vortex
-## Version 3.2 (build 684)
-* no major changes
-## Version 3.1 (build 683)
-* monster attack chance disabled
-* monster attacks restored
-* monsters don't attack units in buildings
-## Build 682
-* region owners now pay maintenance for lighthouse and get the report if there is no unit in the lighthouse  (not active yet)
-## Build 681
-* FOLLOW SHIP is a short(-ish) order now
-* fixed PIRACY
-* lighthouse reduces drift chance to 0
-* change unit order for VERLASSE/GIB KOMMANDO
-* fixed RESERVE ALL
-## Build 680
-* fixed resist magic spell ("Schutzzauber")
-## Build 679
-* units keep their own stuff when reserving
-## Build 678
-* fix fleeing units getting control of castles
-## Build 677
-* fix iron and stone golems
-## Build 676
-* fix guards stopping enemies
-## Build 675
-* display build number in CR
