@@ -11,7 +11,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 - Region owners (in E3 and Deveron, not E2) now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. The region owner unit can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region he controls at once.
 - DESTROY is now a long order.
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
-- RESERVE: units now keep their own stuff when reserving
+- RESERVE now only takes stuff from other units if that stuff is not reserved by this unit. In the past this was based on the order of the units in the region.
 
 ### Further changes and fixes
 
