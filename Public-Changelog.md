@@ -8,7 +8,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 
 - German orders should use the imperative form, that is ARBEITE, BEFÖRDERE, VERGISS. Some orders (still) have no imperative form: ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH, NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old version (ARBEITEN, BEFÖRDERUNG, VERGESSE) still works, but this might change in future versions.
 - PROMOTE has been shifted to another position in the sequence of orders. It is now just after RECRUIT, but before PAY NOT and before paying building maintenance.
-- **PLEASE VERIFY** Region owners (in E3 and Deveron, not E2) now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. The region owner unit can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region at once.
+- Region owners (in E3 and Deveron, not E2) now pay maintenance for lighthouses, markets, and harbours if those buildings are empty. In this case, they also get the benefits of those buildings. The region owner unit can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region he controls at once.
 - DESTROY is now a long order.
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 
