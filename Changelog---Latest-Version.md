@@ -12,6 +12,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 - DESTROY is now a long order.
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - RESERVE now only takes stuff from other units if that stuff is not reserved by this unit. In the past this was based on the order of the units in the region.
+- A ship can only sail in a region whith a Habour where it could not land without it, if the owner of the habour has a help guard to the captain of that ship.
 
 ### Further changes and fixes
 
@@ -21,7 +22,19 @@ This is a log of changes that are relevant to users. Only the most important cha
 - Volcano outbreaks are reported correctly in neighboring regions.
 - There will be a region message for empty buildings.
 - The unit limit will now be report in the NR and CR. (https://bugs.eressea.de/view.php?id=2055)
+- A flying unit can only be stopped from moving or taxation/looting by another flying unit.
 - many, many minor bug fixes, code improvements, and tests
+
+
+Report 897 (E2) / 276 (E3), Okt 2014 ?????
+These are also changes of the of 3.4 and not active in the curent Server.
+
+### Important changes
+* hunger reduces sailing skill only by 1 point not by 1/2 like other skills
+* Monsters may attack again
+* monsters don't attack units in buildings
+* when a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region; the chance is increased for swamps, glaciers, mountains and volcanoes; it also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will improve the chance to stop the traveler depending on the size of the castle.
+
 
 
 ### Complete list of commits
@@ -119,14 +132,54 @@ This is a log of changes that are relevant to users. Only the most important cha
     cc09e95 Bauerngrenze angepasst
     7f39763 Konfigurierbar
     1ae44db Bugfix: Untote Helden bekamen keine Beute. https://bugs.eressea.de/view.php?id=1962
+    ee77a15 Häfen nur anlaufen mit Helfe Bewache
+    efe2369 Merge pull request #53 from CTD1/Guard_and_Flying
+    b8306d4 remove unarmed damage bonus rule
+    f3cce58 smal fixes for Linux
+    9d3b2f3 Flieger und Bewache    
+    595dc13 fix new harbor code, add tests.
+    98b69dc Merge branch 'master' of github.com:eressea/server
+    60cc3cc Merge pull request #37 from CTD1/Hafen2
+    6f10ee8 Merge branch 'Hafen_und_Helfe_bewache' into Hafen2
+    a78daad Merge pull request #34 from CTD1/Hunger
+    9e5e7a3 Hunger und Segeltalent
+    b30de91 report volcano outbreaks in affected regions. https://bugs.eressea.de/view.php?id=2049
+    3fd4a29 rules.reserve.twophase für alle Spiele
+    237f055 Print the full version number in the CR.
+    a16f63f PROMOTE earlier in the turn, after GIVE and before PAY. https://bugs.eressea.de/view.php?id=1659
 
 **TODO:**
 
-    f6f193a Monsters should LOOT if the rules don't allow TAX.
 
+
+
+    1cce492 Bauern in leeren Regionen
+    ecc3b1b Dragons re using the new LOOT command. Fixing the income message (missing ")").
+    eba75c5 Merge branch 'CTD1-loot'
+    bbd4e31 Merge branch 'loot' of github.com:CTD1/eressea-server-bugfixing into CTD1-loot
+    96d5544 Bug 2032: rename FIGHT back to COMBAT
+    c337d3f Merge pull request #40 from CTD1/Fix-0001865-for-E2
+    a09b53c Merge branch 'Autolehrer' of github.com:CTD1/eressea-server-bugfixing into CTD1-Autolehrer
+    c6b6883 Merge pull request #36 from CTD1/Workingplace
+    1c8488f Wenn man 1/2 schreibt
+    aa07c55 Auto Lehrer
+    3d6c499 Fixeing GCC
+    1c70755 Plündern
+    88b9d3c Fix für Leere Gebäude
+    232b935 Merge pull request #31 from CTD1/XML_config_changes
+    d0d1ef5 Merge branch 'master' of github.com:eressea/server
+    4527ffd refactoring and tests for wormhole module.
+    c937f59 XML Option hinzugefügt
+    911b93e Update faction.c
+    3484acf Arbeitsplätze
+    f89721e Monster Email
+    baffbbf Merge branch 'master' of github.com:eressea/server
+    80819ad XML Config
+
+
+    f6f193a Monsters should LOOT if the rules don't allow TAX.
     e9dda0d Merge pull request #85 from badgerman/master
     2966e1e remove igetstrtoken, a confusing helper function that was hardly used at all.
-
     da1d3c4 ongoing config.c cleanup: getid()
     e51811d Merge pull request #84 from badgerman/master
     83f0140 Merge pull request #83 from badgerman/master
@@ -158,7 +211,6 @@ This is a log of changes that are relevant to users. Only the most important cha
     9ac90dd bugfix: USE snowman did not check that the unit actually owned a snowman, causing a unit to have negative snowmen in turn 629 (exploit).
     455b3dc ignore obsolete "lua" attributes in ancient data files. fix a small bug in the mechanism for reading deprecated attrib_types.
     968304d Merge pull request #72 from badgerman/master
-
     a3099ed Merge pull request #71 from badgerman/module-rename
     3a1e4ab fix crash when a GIVE order has no arguments.
     a12958d Merge pull request #70 from badgerman/master
@@ -181,7 +233,6 @@ This is a log of changes that are relevant to users. Only the most important cha
     c02b6b0 Merge branch 'version-3-3'
     3d0f8d0 Merge remote-tracking branch 'eressea/master'
     ab71860 Merge branch 'version-3-3'
-    1cce492 Bauern in leeren Regionen
     3865880 add a script to pull a branch and update submodules
     440d785 Add missing keywords, fix disappearing units.
     78f4dfa Rewrite the test framwework to report individual suites. Stop leaking CuTestSuite objects.
@@ -201,8 +252,6 @@ This is a log of changes that are relevant to users. Only the most important cha
     f7e9a2d build number update, because version 3.3 had a new release. really though, build numbers need a different system.
     eb457a0 Merge pull request #62 from badgerman/master
     252d7d6 Merge branch 'master' of github.com:eressea/server
-    237f055 Print the full version number in the CR.
-    a16f63f PROMOTE earlier in the turn, after GIVE and before PAY. https://bugs.eressea.de/view.php?id=1659
     eca081e fix reading old data files that had the backup password in them (storage submodule update).
     9c6b7af fix a bug in the eternath quest gates (re-running old turn sometimes needs this).
     ef415c6 Fix GIVE 0 behavior on oceans.
@@ -226,7 +275,6 @@ This is a log of changes that are relevant to users. Only the most important cha
     b551edb refactoring: moving unitname to unit.c. also removing static-string some cruft from config.c.
     669712f rename race_ to _race, to follow the style guide.
     7bf395e Merge pull request #59 from badgerman/master
-    b30de91 report volcano outbreaks in affected regions. https://bugs.eressea.de/view.php?id=2049
     7d52801 prevent an error when empty units get zombified to protect magic item loss
     3dd3761 prevent an invalid assert when undead heroes are magical
     66f733e Merge pull request #58 from badgerman/master
@@ -243,12 +291,8 @@ This is a log of changes that are relevant to users. Only the most important cha
     a5f14e7 Merge branch 'version-3-3'
     c20fb13 buildno.h name change
     1daccfc Update README.md
-    efe2369 Merge pull request #53 from CTD1/Guard_and_Flying
     691b81e Merge branch 'master' of github.com:badgerman/eressea
     5b9eb90 refactoring: move all monster-related code into monster.c make some features depend on being NPCs, not monster faction.
-    b8306d4 remove unarmed damage bonus rule
-    f3cce58 smal fixes for Linux
-    9d3b2f3 Flieger und Bewache
     ebd115b refactor of rc_specialdamage, and move it into battle, nothing else uses it.
     a28cbc6 loot refactoring and a small armor/shield fix.
     f55ab5f the build number is in a new file.
@@ -280,12 +324,9 @@ This is a log of changes that are relevant to users. Only the most important cha
     8c591a4 Merge pull request #49 from badgerman/master
     0b96cc7 fix previous commit
     59075b7 fixing the gcc build (switch warning)
-    ecc3b1b Dragons re using the new LOOT command. Fixing the income message (missing ")").
     5dc9362 Merge branch 'master' of github.com:eressea/server
     2b596b4 Merge branch 'master' of github.com:eressea/server
     00ba553 Merge pull request #48 from badgerman/master
-    eba75c5 Merge branch 'CTD1-loot'
-    bbd4e31 Merge branch 'loot' of github.com:CTD1/eressea-server-bugfixing into CTD1-loot
     3673075 Merge branch 'master' of github.com:eressea/server
     14bcaf7 Merge branch 'version-3-3' Update build number
     59c1c23 refactor config.c, move the find* functions into the modules they belong to.
@@ -318,18 +359,15 @@ This is a log of changes that are relevant to users. Only the most important cha
     b67d42b Merge branch 'version-3-3'
     0a1209d verify that my plan for making the German infinitive an optional alias will work.
     f788f19 fix tests that relied on translation structures being statically cached. clean up static cache, add test for German imperative (WIP)
-    96d5544 Bug 2032: rename FIGHT back to COMBAT
     356697e improve test for attrib::nexttype correctness.
     eb1d73e basic test for tolower function.
     f4f9e74 Merge branch 'master' of github.com:eressea/server
     aadd937 update build number
     f069df2 Merge branch 'master' of github.com:eressea/server
     5854796 fix a crash when testing for the RESHOW ANY command. E2 crashed when no parameter was given.
-    c337d3f Merge pull request #40 from CTD1/Fix-0001865-for-E2
     e4ab341 Merge pull request #44 from badgerman/master
     78db167 Merge branch 'master' of github.com:badgerman/eressea
     837227f PR code review comments.
-    a09b53c Merge branch 'Autolehrer' of github.com:CTD1/eressea-server-bugfixing into CTD1-Autolehrer
     723a950 Merge pull request #43 from badgerman/master
     7e1cec3 Remove unused gmcmd attributes. use the at_deprecated feature that was built for this purpose. remove final external dependency on a_free in the code.
     539d267 fix a crash in E2 caused by the recent removal of FFL_TIMEOUT.
@@ -339,14 +377,8 @@ This is a log of changes that are relevant to users. Only the most important cha
     8f57ada declare types (gcc failure).
     74a6bd7 additional testing.
     a86c2d8 Test: After a faction is eliminated, nobody should have it as an ally.
-    1c8488f Wenn man 1/2 schreibt
-    aa07c55 Auto Lehrer
-    3d6c499 Fixeing GCC
-    1c70755 Plündern
-    88b9d3c Fix für Leere Gebäude
     27ddeb7 Merge branch 'master' of github.com:eressea/server
     cd470d5 fix string concatenation operator
-    c6b6883 Merge pull request #36 from CTD1/Workingplace
     9c6e380 Merge pull request #35 from CTD1/Monster_EMail
     34c8071 Merge pull request #39 from badgerman/master
     ac65d83 test that empty factions are removed, but not monsters.
@@ -374,22 +406,5 @@ This is a log of changes that are relevant to users. Only the most important cha
     fb32ebc segmentation fault in export when a plane has no name (default plane).
     077d7d8 cmp_taxes ruft regionowner() auf, und das hat ein assert, welches testet das die Regel für Regionsbesitz aktiv ist. E2 hat aber keine Regionsbesitzer. Ergo kann in E2 auch der Regionebesitzer nicht für Leuchttürme zahlen, der Eintrag aus config.xml muss da wieder raus.
     49128bd syntax error in configuration files
-    595dc13 fix new harbor code, add tests.
-    98b69dc Merge branch 'master' of github.com:eressea/server
-    60cc3cc Merge pull request #37 from CTD1/Hafen2
-    6f10ee8 Merge branch 'Hafen_und_Helfe_bewache' into Hafen2
-    a78daad Merge pull request #34 from CTD1/Hunger
-    232b935 Merge pull request #31 from CTD1/XML_config_changes
-    d0d1ef5 Merge branch 'master' of github.com:eressea/server
-    4527ffd refactoring and tests for wormhole module.
-    c937f59 XML Option hinzugefügt
-    911b93e Update faction.c
-    3484acf Arbeitsplätze
-    f89721e Monster Email
-    9e5e7a3 Hunger und Segeltalent
-    baffbbf Merge branch 'master' of github.com:eressea/server
-    3fd4a29 rules.reserve.twophase für alle Spiele
-    ee77a15 Häfen nur anlaufen mit Helfe Bewache
-    80819ad XML Config
     41e8c13 I do not like contractions.
 
