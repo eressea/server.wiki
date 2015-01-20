@@ -17,9 +17,10 @@ This is a log of changes that are relevant to users. Only the most important cha
 
 - messages for the duration of magic paths have been corrected
 - Monsters don't have cryptic names any more.
-- Enemies revived by post combat spells keep their gear.
+- Enemies revived by post combat spells keep their gear. (https://bugs.eressea.de/view.php?id=1962)
 - Volcano outbreaks are reported correctly in neighboring regions.
 - There will be a region message for empty buildings.
+- The unit limit will now be report in the NR and CR. (https://bugs.eressea.de/view.php?id=2055)
 - many, many minor bug fixes, code improvements, and tests
 
 
@@ -102,37 +103,40 @@ This is a log of changes that are relevant to users. Only the most important cha
      5cdc85f start to get rid of getstrtoken(), which uses an internal static buffer and causes horrible bugs when called multiple times.
      0b58ca9 try to handle more potential errors
      c70676c Merge branch 'version-3-3'
+    484e52d added a test: region owners can set PAY NOT <id> for empty buildings if they are in region_owner_pay_building.
+    d7899a3 Merge pull request #81 from CTD1/BEZAHLE_NICHT_ID
+    aa536a9 BEZAHLE NICHT ID
+    fb0eb4d refactoring: moving plagues out of config.c cleaning up the code, moving chance into the random event code, it is not used by the plague spell (reduce signature by one argument)
+    8971f59 move more things out of config.c. - lighthouses into their own module. - lastregion/firstregion into reports.c.
+    bd6b976 add simple tests for pay_cmd.
+    4097e43 DESCRIBE would crash if not given a description. Added a test for DESCRIBE UNIT.
+    e04d002 Merge pull request #87 from badgerman/master
+    921e570 Merge pull request #86 from badgerman/master
+    4018aa2 Merge remote-tracking branch 'eressea/master'
+    b3bec13 report the unit limit in NR and CR. this implements https://bugs.eressea.de/view.php?id=2055
+    d67ecdb Merge pull request #64 from CTD1/Bauern
+    c914c83 Grenze für E2
+    cc09e95 Bauerngrenze angepasst
+    7f39763 Konfigurierbar
+    1ae44db Bugfix: Untote Helden bekamen keine Beute. https://bugs.eressea.de/view.php?id=1962
 
 **TODO:**
 
-    e04d002 Merge pull request #87 from badgerman/master
-    4097e43 DESCRIBE would crash if not given a description. Added a test for DESCRIBE UNIT.
-    921e570 Merge pull request #86 from badgerman/master
-    4018aa2 Merge remote-tracking branch 'eressea/master'
     f6f193a Monsters should LOOT if the rules don't allow TAX.
-    d67ecdb Merge pull request #64 from CTD1/Bauern
+
     e9dda0d Merge pull request #85 from badgerman/master
-    b3bec13 report the unit limit in NR and CR. this implements https://bugs.eressea.de/view.php?id=2055
     2966e1e remove igetstrtoken, a confusing helper function that was hardly used at all.
-    c914c83 Grenze für E2
+
     da1d3c4 ongoing config.c cleanup: getid()
     e51811d Merge pull request #84 from badgerman/master
-    484e52d added a test: region owners can set PAY NOT <id> for empty buildings if they are in region_owner_pay_building.
-    d7899a3 Merge pull request #81 from CTD1/BEZAHLE_NICHT_ID
     83f0140 Merge pull request #83 from badgerman/master
-    bd6b976 add simple tests for pay_cmd.
     077af5c Merge pull request #82 from badgerman/remove-at-gm
     916271e gcc/clang want structs to be defined before used in an argument list
     bc8f8c7 gcc/clang want structs to be defined before used in an argument list
     1050daa remove strlist from config.c, move it to reports.c (where it is used primarily). this is not the best data structure there is, should replace it some day.
     2759114 remove unused header for an attribute that I do not even remember.
     2a3fdab remove the obsolete at_gm attribute. The code did almost nothing, and player-operated quests are no longer something I want to do.
-    aa536a9 BEZAHLE NICHT ID
-    8971f59 move more things out of config.c. - lighthouses into their own module. - lastregion/firstregion into reports.c.
-    fb0eb4d refactoring: moving plagues out of config.c cleaning up the code, moving chance into the random event code, it is not used by the plague spell (reduce signature by one argument)
     f11a4a2 Merge pull request #74 from eressea/version-3-3
-    cc09e95 Bauerngrenze angepasst
-    7f39763 Konfigurierbar
     d770eec Merge pull request #80 from badgerman/bug-1924
     4b1ac68 let the snowman give items to other units. this fixes https://bugs.eressea.de/view.php?id=1924
     d6ce30a Merge pull request #78 from badgerman/bug-2052
@@ -154,7 +158,7 @@ This is a log of changes that are relevant to users. Only the most important cha
     9ac90dd bugfix: USE snowman did not check that the unit actually owned a snowman, causing a unit to have negative snowmen in turn 629 (exploit).
     455b3dc ignore obsolete "lua" attributes in ancient data files. fix a small bug in the mechanism for reading deprecated attrib_types.
     968304d Merge pull request #72 from badgerman/master
-    1ae44db Bugfix: Untote Helden bekamen keine Beute. https://bugs.eressea.de/view.php?id=1962
+
     a3099ed Merge pull request #71 from badgerman/module-rename
     3a1e4ab fix crash when a GIVE order has no arguments.
     a12958d Merge pull request #70 from badgerman/master
