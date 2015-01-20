@@ -13,6 +13,8 @@ This is a log of changes that are relevant to users. Only the most important cha
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - RESERVE now only takes stuff from other units if that stuff is not reserved by this unit. In the past this was based on the order of the units in the region.
 - A ship can only sail in a region whith a Habour where it could not land without it, if the owner of the habour has a help guard to the captain of that ship.
+- Monsters may attack again, but never attack units in buildings. Dragons my be a different.
+- When a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region. The chance is increased for swamps, glaciers, mountains and volcanoes. It also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will imcrease the chance to stop the traveler depending on the size of the castle.
 
 ### Further changes and fixes
 
@@ -23,19 +25,13 @@ This is a log of changes that are relevant to users. Only the most important cha
 - There will be a region message for empty buildings.
 - The unit limit will now be report in the NR and CR. (https://bugs.eressea.de/view.php?id=2055)
 - A flying unit can only be stopped from moving or taxation/looting by another flying unit.
+- Natural armor bonus is now corectly applied
 - many, many minor bug fixes, code improvements, and tests
-
-
-Report 897 (E2) / 276 (E3), Okt 2014 ?????
-These are also changes of the of 3.4 and not active in the curent Server.
-
-### Important changes
-* hunger reduces sailing skill only by 1 point not by 1/2 like other skills
-* Monsters may attack again
-* monsters don't attack units in buildings
-* when a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region; the chance is increased for swamps, glaciers, mountains and volcanoes; it also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will improve the chance to stop the traveler depending on the size of the castle.
-
-
+- Hunger reduces sailing skill only by 1 point not by 1/2 like other skills
+- There are some workingplaces even in regions completly coverd by trees (hunting and gathering)
+- Regions without peasants but good conditions will attract settlers (from other worlds?)
+- Monster in E3 + E4 will use LOOT instad of TAX. LOOT is a monster only command, and will geather silver for the monster, but also destroy silver and moral in the regions. As dragons are flying, they can do this in a guarded region.
+- E3 + E4 have a "Auto-Teacher" function enabled. It will provide double study speed as long as all Talents of a unit together have less learning weeks then turn/2
 
 ### Complete list of commits
 
@@ -147,12 +143,11 @@ These are also changes of the of 3.4 and not active in the curent Server.
     3fd4a29 rules.reserve.twophase für alle Spiele
     237f055 Print the full version number in the CR.
     a16f63f PROMOTE earlier in the turn, after GIVE and before PAY. https://bugs.eressea.de/view.php?id=1659
-
-**TODO:**
-
-
-
-
+    c6b6883 Merge pull request #36 from CTD1/Workingplace
+    3484acf Arbeitsplätze
+    f89721e Monster Email
+    baffbbf Merge branch 'master' of github.com:eressea/server
+    80819ad XML Config
     1cce492 Bauern in leeren Regionen
     ecc3b1b Dragons re using the new LOOT command. Fixing the income message (missing ")").
     eba75c5 Merge branch 'CTD1-loot'
@@ -160,24 +155,20 @@ These are also changes of the of 3.4 and not active in the curent Server.
     96d5544 Bug 2032: rename FIGHT back to COMBAT
     c337d3f Merge pull request #40 from CTD1/Fix-0001865-for-E2
     a09b53c Merge branch 'Autolehrer' of github.com:CTD1/eressea-server-bugfixing into CTD1-Autolehrer
-    c6b6883 Merge pull request #36 from CTD1/Workingplace
     1c8488f Wenn man 1/2 schreibt
     aa07c55 Auto Lehrer
     3d6c499 Fixeing GCC
     1c70755 Plündern
+    f6f193a Monsters should LOOT if the rules don't allow TAX.
     88b9d3c Fix für Leere Gebäude
+
+**TODO:**
+
     232b935 Merge pull request #31 from CTD1/XML_config_changes
     d0d1ef5 Merge branch 'master' of github.com:eressea/server
     4527ffd refactoring and tests for wormhole module.
     c937f59 XML Option hinzugefügt
     911b93e Update faction.c
-    3484acf Arbeitsplätze
-    f89721e Monster Email
-    baffbbf Merge branch 'master' of github.com:eressea/server
-    80819ad XML Config
-
-
-    f6f193a Monsters should LOOT if the rules don't allow TAX.
     e9dda0d Merge pull request #85 from badgerman/master
     2966e1e remove igetstrtoken, a confusing helper function that was hardly used at all.
     da1d3c4 ongoing config.c cleanup: getid()
