@@ -6,17 +6,18 @@ This is a log of changes that are relevant to users. Only the most important cha
 
 ### Most important changes
 
-- German orders should use the imperative form, that is ARBEITE, BEFÖRDERE, VERGISS. Some orders (still) have no imperative form: ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH, NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old versions (ARBEITEN, BEFÖRDERUNG, VERGESSEN) still work, but this might change in future versions.
+- Silver isn't weightless any more. This was a bug. 100 silver weigh 1 weight unit.
 - PROMOTE has been shifted to another position in the sequence of orders. It is now just after RECRUIT, but before PAY NOT and before paying building maintenance.
 - Region owners (in E3 and Deveron, not E2) now pay maintenance for lighthouses, markets, and harbors if those buildings are empty. In this case, they also get the benefits of those buildings. The region owner unit can turn this off with `PAY NOT <id>` for a specific building or `PAY NOT` (without parameter) for all buildings in the region he controls at once.
 - DESTROY is now a long order.
-- The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - RESERVE now only takes stuff from other units if that stuff is not reserved by those units. In the past this was based on the order of the units in the region.
+- E3 + E4 have a "auto-teacher" function enabled. It will provide double study speed as long as all talents of a unit together have less learning weeks than turn/2. For example, if the turn is 300, a unit with melee 13 and endurance 10 (worth `13 * 14 / 2 + 10 * 11 / 2 = 146` weeks) will reach melee 14 after learning for 7 weeks on average. A unit with melee 14, endurance 10 needs the usual 15 weeks on average.
 - A ship can only sail into a region with a harbor where it could not land without it, if the owner of the harbor has a HELP GUARD to the captain of that ship.
+- German orders should use the imperative form, that is ARBEITE, BEFÖRDERE, VERGISS. Some orders (still) have no imperative form: ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH, NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old versions (ARBEITEN, BEFÖRDERUNG, VERGESSEN) still work, but this might change in future versions.
+- The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - Monsters may attack again, but never attack units in buildings. Dragons may be different.
 - When a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region. The chance is increased for swamps, glaciers, mountains and volcanoes. It also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no HELP GUARD) this will increase the chance to stop the traveler depending on the size of the castle.
 - Monsters in E3 + E4 will use LOOT instead of TAX. LOOT is a monster-only command, and will gather silver for the monster, but also destroy silver and morale in the region. Dragons fly, so they can do this even in guarded regions.
-- E3 + E4 have a "auto-teacher" function enabled. It will provide double study speed as long as all talents of a unit together have less learning weeks than turn/2. For example, if the turn is 300, a unit with melee 13 and endurance 10 (worth `13 * 14 / 2 + 10 * 11 / 2 = 146` weeks) will reach melee 14 after learning for 7 weeks on average. A unit with melee 14, endurance 10 needs the usual 15 weeks on average.
 
 ### Further changes and fixes
 
@@ -32,6 +33,23 @@ This is a log of changes that are relevant to users. Only the most important cha
 - A few peasants (or player units) are allowed to work even in regions completely covered by trees (hunting and gathering).
 - Regions without peasants but good conditions will slowly attract settlers (from other worlds?)
 - Many, many minor bug fixes, code improvements, and tests.
+
+## Changes in previous versions
+
+ * RESERVE ALL works
+ * FOLLOW SHIP is a short(-ish) order now, just like FOLLOW UNIT
+ * change unit order for VERLASSE/GIB KOMMANDO
+ * fixed RESERVE ALL
+ * fix astral space vortex
+ * monsters may attack again
+ * CRs now include a tag with the exact build number of the server
+ * lighthouse reduces drift chance to 0
+ * Demons do not suddenly turn into goblins any more (https://bugs.eressea.de/view.php?id=1981).
+ * fixed PIRACY
+ * fixed resist magic spell ("Schutzzauber")
+ * fix fleeing units getting control of castles
+ * fix iron and stone golems
+ * fix guards stopping enemies
 
 ### Complete list of commits
 
