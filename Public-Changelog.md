@@ -832,7 +832,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 Report 897 (E2) / 276 (E3), Okt 2014
 
 ### Important changes
-* hunger reduces sailing skill less than other skills
+* hunger reduces sailing skill less than other skills (I think this is not in the code that runs the server rigth now)
 * Monsters may attack again
 * monsters don't attack units in buildings
 * when a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region; the chance is increased for swamps, glaciers, mountains and volcanoes; it also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will improve the chance to stop the traveler depending on the size of the castle.
