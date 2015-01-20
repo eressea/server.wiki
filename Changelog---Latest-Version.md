@@ -15,7 +15,8 @@ This is a log of changes that are relevant to users. Only the most important cha
 - A ship can only sail in a region whith a Habour where it could not land without it, if the owner of the habour has a help guard to the captain of that ship.
 - Monsters may attack again, but never attack units in buildings. Dragons my be different.
 - When a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region. The chance is increased for swamps, glaciers, mountains and volcanoes. It also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will imcrease the chance to stop the traveler depending on the size of the castle.
-
+- Monster in E3 + E4 will use LOOT instad of TAX. LOOT is a monster only command, and will geather silver for the monster, but also destroy silver and moral in the regions. As dragons are flying, they can do this in a guarded region.
+- E3 + E4 have a "Auto-Teacher" function enabled. It will provide double study speed as long as all Talents of a unit together have less learning weeks then turn/2
 ### Further changes and fixes
 
 - messages for the duration of magic paths have been corrected
@@ -26,12 +27,10 @@ This is a log of changes that are relevant to users. Only the most important cha
 - The unit limit will now be report in the NR and CR. (https://bugs.eressea.de/view.php?id=2055)
 - A flying unit can only be stopped from moving or taxation/looting by another flying unit.
 - Natural armor bonus is now corectly applied
-- many, many minor bug fixes, code improvements, and tests
 - Hunger reduces sailing skill only by 1 point not by 1/2 like other skills
 - There are some workingplaces even in regions completly coverd by trees (hunting and gathering)
 - Regions without peasants but good conditions will attract settlers (from other worlds?)
-- Monster in E3 + E4 will use LOOT instad of TAX. LOOT is a monster only command, and will geather silver for the monster, but also destroy silver and moral in the regions. As dragons are flying, they can do this in a guarded region.
-- E3 + E4 have a "Auto-Teacher" function enabled. It will provide double study speed as long as all Talents of a unit together have less learning weeks then turn/2
+- many, many minor bug fixes, code improvements, and tests
 
 ### Complete list of commits
 
