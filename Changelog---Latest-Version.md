@@ -13,7 +13,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - RESERVE now only takes stuff from other units if that stuff is not reserved by this unit. In the past this was based on the order of the units in the region.
 - A ship can only sail in a region whith a Habour where it could not land without it, if the owner of the habour has a help guard to the captain of that ship.
-- Monsters may attack again, but never attack units in buildings. Dragons my be a different.
+- Monsters may attack again, but never attack units in buildings. Dragons my be different.
 - When a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on the number of allied and non-allied units guarding the region. The chance is increased for swamps, glaciers, mountains and volcanoes. It also depends on its stealth skill and the unfriendly factions' perception skill (if applicable). If the owner of a castle is also unfriendly to the traveler (no help guard) this will imcrease the chance to stop the traveler depending on the size of the castle.
 
 ### Further changes and fixes
