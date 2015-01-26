@@ -47,4 +47,4 @@ Hier sind die wichtigsten Änderungen, die Benutzer betreffen. Es gibt eine [[en
  * Der "Schutzzauber" wurde repariert.
  * Fliehende Einheiten erhalten nicht mehr das Kommando von Burgen.
  * Eisen- und Steingolems wurden repariert.
- * 
+
