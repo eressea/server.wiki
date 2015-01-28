@@ -17,7 +17,7 @@ This is a log of changes that are relevant to users. Only the most important cha
 - The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
 - Monsters may attack again, but never attack units in buildings. This is to accommodate E3, where there is no stealth skill. Dragons may behave differently.
 - When a unit travels through a region that is guarded by an unfriendly faction, the chance that it is stopped depends on a number of factors: it is increased by the number of non-allied (no HELP GUARD) persons guarding the region, the terrain type (increased for swamps, glaciers, mountains and volcanoes), the unfriendly factions' perception skill (if applicable), amulets of true seeing, and the size of the castle of the region owner if the owner is also unfriendly to the traveler. The chance is decreased by the number of allied persons guarding the region, the travelers' stealth skill, and rings of invisibility. 
-- Monsters in E3 and Deveron will use LOOT instead of TAX. LOOT is a monster-only command, and will gather silver for the monster, but also destroy silver and morale in the region. Dragons fly, so they can do this even in guarded regions.
+- Monsters in E3 and Deveron will use LOOT instead of TAX. LOOT is a monster-only command, and will gather silver for the monster, but also destroy silver and morale in the region. Dragons fly, so they can do this even in guarded regions (if there are no flying guardians).
 
 ### Further changes and fixes
 
