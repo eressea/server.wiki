@@ -54,7 +54,6 @@ This is a log of changes that are relevant to users. Only the most important cha
 
 > git log  upstream/version-3-4 ^upstream/version-3-3
 
-**DONE:**
 
      7682d7f Merge pull request #105 from eressea/revert-103-cursefix
      2907560 Revert "fix messages for magic streets and good/bad dreams"
@@ -179,9 +178,6 @@ This is a log of changes that are relevant to users. Only the most important cha
     f6f193a Monsters should LOOT if the rules don't allow TAX.
     88b9d3c Fix für Leere Gebäude
     27b1d55 enhancement: buildings without an owner report their lack of upkeep to the entire region. https://bugs.eressea.de/view.php?id=1713
-
-**TODO:**
-
      232b935 Merge pull request #31 from CTD1/XML_config_changes
      d0d1ef5 Merge branch 'master' of github.com:eressea/server
      4527ffd refactoring and tests for wormhole module.
