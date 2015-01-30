@@ -1,6 +1,6 @@
 # Liste wichtiger Änderungen (*unvollständig!*)
 
-Hier sind die wichtigsten Änderungen, die Benutzer betreffen. Es gibt eine [[englische Version|Public-Changelog]].
+Hier sind die wichtigsten Änderungen, die Benutzer betreffen. Es gibt eine [[englische Version|Roadmap]].
 
 ## Version 3.4 (ab DD-MM-YYYY, Auswertung AAA/BBB/CCC for E2/E3/Deveron)
 
