@@ -28,7 +28,10 @@ While you now have a fully functional Ubuntu 14.04 Linux, we need to install som
 
 	sudo apt-get -y update
 	sudo apt-get -y install gcc make git cmake libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
-	sudo update-locale LANG=en_US.UTF-8
+	export LANG=en_US.UTF-8
+	sudo update-locale LANG=$LANG
+	echo export ERESSEA=~/eressea >> .bash_aliases
+	source .bash_aliases
 
 ### Checking out the code
 
@@ -93,7 +96,6 @@ The game data and all files for a world will reside in a per-game directory. Let
 
 The next step is to create a map for your world. There are several ways to do this, but the most straightforward is to edit the map by hand using the built-in editor. To run it, first start the game in interactive mode:
 
-	export LANG=en_US.UTF-8
 	cd ~/eressea/game-1
 	./eressea
 
@@ -102,6 +104,32 @@ This will give you an interactive prompt, with a cursor prefixed by `E> `. Type 
 	require 'config'
 	gmtool.editor()
 
-Now you see the (empty) map, and a cursor that you can use to navigate with the arrow keys. Notice the coordinates at the bottom left changing when you do so.
+Now you see the (empty) map, and a cursor that you can use to navigate with the arrow keys. Notice the coordinates at the bottom left changing when you do so, select some regions with the space bar, and get a feel for how the hex layout of the map is represented in this textual representation.
 
-(to be continued) 
+You can press 'f' to terraform the region under the cursor, or chain ';' and 'f' to terraform all currently selected regions at once. With just these tools and plenty of patience, you can build yourself a map.
+
+TODO: insert a link to advanced world generation and scripting here.
+
+Press F2 to save your world to a file. Since we are in turn 0, you should call it "0.dat". It will be stored in the ~/eressea/game-1/data/ directory, and each future turn will produce a new file.
+
+TODO: insert link to advanced editor commands here.
+
+#### Adding Players
+
+At this point, you should have an email address and a choice of playable race for each of your players, and you'll want to seed them on the map so your game can get started. There are several schools of thoughts for the best methods of placement, I personally like putting multiple factions in the same starting hex to encourage cooperation early on, but some GMs prefer to liberally scatter factions across the entire world to encourage exploration first.
+
+Whatever your choice, edit the file ~/eressea/game-1/newfactions so it contains one line for each player:
+
+	enno@hotmail.com elf de
+	foo@example.com orc en
+	[...]
+
+At this time you are also choosing the language for the player's reports from either "de" for German or "en" for English.
+
+Still in the editor, pressing "A" will create some new regions with random terrain for the players and seed each of them in an individual hex, with about 3 hexes per player. This creates a world where players need to explore to find their neighbors, rush to claim the land around them, and eventually fight to gain more.
+
+TODO: add link to a page explaining advanced selection methods for player placement.
+
+If you walk around the map with the cursor keys, you will see the player's units appear in the region info box on the right hand side of the editor. To find the hexes where players are, chain the keys 'h' and 'p' to highlight all player hexes.
+
+Again, remember to save your world with F2 after players have been seeded, so you don't lose your work. Leave the editor with 'Q', then leave the interactive console with Ctrl-D to return to the terminal.
