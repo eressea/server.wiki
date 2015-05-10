@@ -13,7 +13,7 @@
 
 Eressea is designed to run on a UNIX system. While the code can also be built on any other flavor of UNIX including OS X, as well as Windows, Linux is probably the easiest to use and most widely available operating system, and this guide will focus on that.
 
-If you are not already a Linux user, you need a machine first. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use a free Ubuntu Linux instance from koding.com here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
+If you are not already a Linux user, you will first need a machine. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use a free Ubuntu Linux instance from koding.com here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
 
 ### Sign up for a koding.com account
 
@@ -137,6 +137,21 @@ Again, remember to save your world with F2 after players have been seeded, so yo
 
 ### Mail handling
 
+Since you are not running your own mail server, but storing email on an external host, we are going to use fetchmail and procmail to retrieve and filter orders.
+
+	sudo apt-get install -y sendmail procmail fetchmail mailutils
+	echo "set askcc=False;" >> ~/.mailrc
+
+Check that sending email works by sending yourself a message from the command line:
+
+	echo "Hello World" | mail you@yourdomain.com -s "data backup" -A ~/eressea/game-1/data/0.dat -r arda-server@hotmail.com
+
+TODO: fetchmailrc and procmailrc examples
+
 ### Initial reports
 
+TODO: how to write reports (I should add a script), how to send email (untested).
+
 ### Running the turn
+
+TODO: running the cronjob manually.
