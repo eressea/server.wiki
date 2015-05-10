@@ -6,6 +6,7 @@
 * Installing the server
 * Creating a new game
 * Mail handling
+* Initial reports
 * Running the turn
 
 ## Linux system and prerequisites
@@ -133,3 +134,9 @@ TODO: add link to a page explaining advanced selection methods for player placem
 If you walk around the map with the cursor keys, you will see the player's units appear in the region info box on the right hand side of the editor. To find the hexes where players are, chain the keys 'h' and 'p' to highlight all player hexes.
 
 Again, remember to save your world with F2 after players have been seeded, so you don't lose your work. Leave the editor with 'Q', then leave the interactive console with Ctrl-D to return to the terminal.
+
+### Mail handling
+
+### Initial reports
+
+### Running the turn
