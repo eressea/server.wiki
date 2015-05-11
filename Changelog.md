@@ -1,5 +1,93 @@
 # Changes in earlier versions (incomplete)
 
+## Version 3.5 (May 16, 2015)
+
+Liste der gefixten Bugs und neuen Features aus Mantis:
+
+* [0002095](https://bugs.eressea.de/view.php?id=0002095): Entfernung des Limits auf GIB PERSONEN in E2
+* [0002085](https://bugs.eressea.de/view.php?id=0002085): Tippfehler in Zauberbeschreibung "Plappermaul".
+* [0002090](https://bugs.eressea.de/view.php?id=0002090): Tippfehler in Zauberbeschreibung "Auratransfer".
+* [0002091](https://bugs.eressea.de/view.php?id=0002091): Tippfehler in Zauberbeschreibung "Bannlied".
+* [0002092](https://bugs.eressea.de/view.php?id=0002092): Tippfehler in Zauberbeschreibung "Braue Bauernblut".
+* [0001510](https://bugs.eressea.de/view.php?id=0001510): Gürtel der Trollstärke ist zu mächtig.
+* [0001504](https://bugs.eressea.de/view.php?id=0001504): Schiffsschaden im Kampf nicht korrekt berechnet.
+* [0002067](https://bugs.eressea.de/view.php?id=0002067): Die Adressliste enthält Parteien doppelt.
+* [0002066](https://bugs.eressea.de/view.php?id=0002066): Magische-Pfad-Meldungen vertauscht.
+* [0001511](https://bugs.eressea.de/view.php?id=0001511): Schöne Träume sind schlechte Träume.
+* [0001830](https://bugs.eressea.de/view.php?id=0001830): Zauber "Schöne Träume" verursacht Alpträume.
+* [0002058](https://bugs.eressea.de/view.php?id=0002058): Burgenbonus im Kampf kaputt.
+* [0002059](https://bugs.eressea.de/view.php?id=0002059): (TEMP?)-Einheit in feindlichem Gebäude nach Kampf.
+* [0002068](https://bugs.eressea.de/view.php?id=0002068): Vertraute aus Rasse der Partei ausgewählt, nicht des Magiers.
+* [0002077](https://bugs.eressea.de/view.php?id=0002077): Ents entstehen als "Untote"?.
+* [0002086](https://bugs.eressea.de/view.php?id=0002086): Zauber Alp funktioniert nicht und sollte entfernt werden.
+* [0001802](https://bugs.eressea.de/view.php?id=0001802): Seeschlange in E3 heißt Seeschlangen.
+* [0002057](https://bugs.eressea.de/view.php?id=0002057): Seeschlangenname verhunzt.
+
+
+## Version 3.4
+
+### Major Changes
+
+* Silver is no longer weightless; this was a bug. 100 silver weigh 1 weight unit. Watch out for any ships or units that are currently over capacity!
+* PROMOTE has been shifted to another position in the sequence of
+orders. It is now just after RECRUIT, but before PAY NOT and before
+paying building maintenance.
+* Region owners (in E3 and Deveron, not E2) now pay maintenance for
+lighthouses, markets, and harbors if those buildings are empty. In this
+case, they also get the benefits of those buildings. The region owner
+may stop paying for a specific building with PAY NOT <building-id>, or
+for all buildings in the region with PAY NOT (without parameter). This
+is, as usual, a short command that must be issued each week.
+* DESTROY is now a long order.
+* RESERVE now only takes items from other units if those items are not
+already reserved by those units. For example, if unit a has 5 silver and
+unit b has 12 Silver, and both have RESERVE 10 silver, then unit a ends
+up with 7 silver and unit b ends up with 10 silver. In the past, the
+result would have been based on the order of the units in the region.
+* E3 and Deveron have an "auto-teacher" function. It will provide double
+study speed as long as all skills of a unit together have fewer learning
+weeks than turn/2. For example, if the turn is 300, a unit with melee 13
+and endurance 10 (worth 13 * 14 / 2 + 10 * 11 / 2 = 146 weeks) will
+reach melee 14 after learning for 7 weeks on average. A unit with melee
+15, endurance 10, on the other hand, needs the usual 16 weeks on average.
+* A ship sailing into a harbor requires HELP GUARD from the harbor's
+owner to the captain of the ship.
+* German orders should use the imperative forms, that is ARBEITE,
+BEFÖRDERE, VERGISS. Some orders (still) have no imperative form:
+ALLIANZ, BANNER, BOTSCHAFT, DEFAULT, EMAIL, GRUPPE, KAMPFZAUBER, NACH,
+NUMMER, OPTION, PASSWORT, PIRATERIE, PRÄFIX, ROUTE, URSPRUNG. The old
+versions (ARBEITEN, BEFÖRDERUNG, VERGESSEN) still work, but this might
+change in future versions.
+* The English COMBAT order is now recognized correctly (and is different from COMBATSPELL and HELP COMBAT). FIGHT is recognized as an alternative for COMBAT, but it might not be supported in future versions.
+* Monsters may attack again, but will never attack units in buildings.
+This is to accommodate E3, where there is no stealth skill. Dragons may
+behave differently.
+* When a unit travels through a region that is guarded by an unfriendly
+faction, the chance that it is stopped depends on a number of factors:
+it is increased by the number of non-allied (no HELP GUARD) persons
+guarding the region, the terrain type (increased for swamps, glaciers,
+mountains and volcanoes), the unfriendly factions' perception skill (if
+applicable), amulets of true seeing, and the size of the castle of the
+region owner, if the owner is also unfriendly to the traveler. The
+chance is decreased by the number of allied persons guarding the region, the travelers' stealth skill, and rings of invisibility.
+
+* Monsters in E3 and Deveron will use LOOT instead of TAX. LOOT is a monster-only command, and will gather silver for the monster, but also destroy silver and morale in the region. Dragons fly, so they can do this even in guarded regions (if there are no flying guardians).
+
+### Minor Changes
+
+* Messages for the duration of magic paths have been corrected (https://bugs.eressea.de/view.php?id=2066).
+* Monsters no longer have cryptic names (https://bugs.eressea.de/view.php?id=2057).
+* Enemies revived by post-combat spells keep their equipment (https://bugs.eressea.de/view.php?id=1962).
+* Volcano outbreaks are reported correctly in neighboring regions.
+* There will be a region message for empty buildings whose maintenance has not been paid.
+* The unit limit is reported in the NR and CR (https://bugs.eressea.de/view.php?id=2055).
+* A flying unit can only be stopped from moving or taxation/looting by another flying unit.
+* Natural armor bonus is now applied correctly.
+* Hunger reduces sailing skill only by 1 point, not by a factor of 1/2, like other skills.
+* A few peasants (or player units) are allowed to work even in regions completely covered by trees (hunting and gathering).
+* Regions with no peasants but otherwise good conditions will slowly attract new settlers.
+* Many, many minor bug fixes, code improvements, and tests.
+
 ## Version 3.3 (build 685)
 
  * fix astral space vortex
