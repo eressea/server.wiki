@@ -89,7 +89,6 @@ Notice that I've replaced the email address of the server with a custom Hotmail 
 
 The game data and all files for a world will reside in a per-game directory. Let's create it now:
 
-	export ERESSEA=~/eressea
 	cd ~/eressea/git
 	s/setup -g 1 -r a1
 	cd ../game-1
