@@ -9,4 +9,5 @@
 7. If this is your only change, select the "Create a new branch..." option from the selections to create a pull request. Otherwise, you can chain changes to multiple files together into a single request by committing directly to the develop branch (the default option).
 7. Hit the `Commit changes` button.
 8. If you did not choose to create a pull request immediately, and have made all the changes you want to make for now, go back to the front page of your repository, and you will see a green button indicating that there are changes in your `develop` branch. It says "Compare & pull request". Use this button so create a pull request of one or more commits and suggest their changes for inclusion in the main repository.
-9. Congratulations! you are now an open source contributor!
+9. If everything went well, you can now check that you did not break anything by following the automated build and tests at [https://travis-ci.org/eressea/server/pull_requests](https://travis-ci.org/eressea/server/pull_requests), and wait for me to apply your changes, eventually.
+10. Congratulations! You are now an open source contributor!
