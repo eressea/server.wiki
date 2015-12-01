@@ -1,4 +1,54 @@
-# Changes in earlier versions (incomplete)
+## Version 3.7 (Nov 21 2015)
+
+-   [0002053](https://bugs.eressea.de/view.php?id=0002053): \[General\]
+    Monster greifen nicht an (Enno) - resolved.
+-   [0002143](https://bugs.eressea.de/view.php?id=0002143):
+    \[AtTACKIERE\] Monster attackieren Burginsassen (Enno) - resolved.
+-   [0002119](https://bugs.eressea.de/view.php?id=0002119): \[General\]
+    Talenttrunk (skillpotion) hat keine Beschreibung (MrTurner)
+    - resolved.
+-   [0002137](https://bugs.eressea.de/view.php?id=0002137): \[MaCHE\]
+    learning-by-doing respektiert die Anzahl der Arbeiter nicht (Enno)
+    - resolved.
+-   [0002136](https://bugs.eressea.de/view.php?id=0002136): \[General\]
+    Negative Punkte (Enno) - resolved.
+-   [0001818](https://bugs.eressea.de/view.php?id=0001818): \[General\]
+    E2: Fehler- und Erfolgsmeldung bei Personenübergabe (Enno)
+    - resolved.
+-   [0002135](https://bugs.eressea.de/view.php?id=0002135): \[General\]
+    Wochenbericht wird nciht mit der Auswertung verschickt (Enno)
+    - resolved.
+-   [0001685](https://bugs.eressea.de/view.php?id=0001685):
+    \[Featurewunsch\] Unbeabsichtige Abgabe an Bauern (Enno) - resolved.
+-   [0002128](https://bugs.eressea.de/view.php?id=0002128):
+    \[NaCH/ROUTE\] Durchreisemeldung im NR ist oft zu lang (Enno)
+    - resolved.
+
+Insbesondere dass die Monster wieder angreifen ist wohl wichtig zu
+wissen.
+
+## Version 3.6 (Aug 29. 2015)
+
+-   Die Formel für die Verlangsamung von beschädigten Schiffen
+    wurde korrigiert. ([2126](https://bugs.eressea.de/view.php?id=2126))
+-   Bei Einheiten mit mehr als einem langen Befehl wählt der Server
+    einen davon aus, und nicht unbedingt den selben wie früher.
+    ([2080](https://bugs.eressea.de/view.php?id=2080))
+-   Vulkane werden nach dem Ausbruch inaktiv, damit sie nicht zweimal in
+    sofortiger Folge ausbrechen können
+    ([2112](https://bugs.eressea.de/view.php?id=2112))
+-   Der BELAGERE Befehl ist aus dem Spiel entfernt worden
+    ([1896](https://bugs.eressea.de/view.php?id=1896))
+-   Katapulte und Wagen können nicht mehr in den Zauberbeutel gesteckt
+    werden ([1949](https://bugs.eressea.de/view.php?id=1949))
+-   Die Wirkung des Giftelementar erstreckt sich über mehrere Runden
+    ([1838](https://bugs.eressea.de/view.php?id=1838))
+-   Eine geflohene Einheit kann in der selben Woche nicht BEWACHEn
+    ([1950](https://bugs.eressea.de/view.php?id=1950))
+-   Nach einem Kampf werden alle nicht-alliierte Einheiten aus Schiffen
+    und Burgen geworfen
+    ([2059](https://bugs.eressea.de/view.php?id=2059),
+    [2108](https://bugs.eressea.de/view.php?id=2108))
 
 ## Version 3.5 (May 16, 2015)
 
