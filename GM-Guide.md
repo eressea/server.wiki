@@ -1,5 +1,7 @@
 # Manual for Game Masters
 
+**ATTENTION**: Like so many free internet services, koding.com has changed business models, and this guide relies so heavily on their free cloud infrastructure that it's all but useless now. I would recommend that anyone who wants to start a game do so on their own hardware (a Raspberry Pi will do), and contact the developer (Enno) when you get stuck.
+
 ## Table of Contents
 
 * Linux system and prerequisites
