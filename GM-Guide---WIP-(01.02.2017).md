@@ -1,7 +1,5 @@
 # Manual for Game Masters (01.02.2017)
 
-**ATTENTION**: Like so many free internet services, koding.com has changed business models, and this guide relies so heavily on their free cloud infrastructure that it's all but useless now. I would recommend that anyone who wants to start a game do so on their own hardware (a Raspberry Pi will do), and contact the developer (Enno) when you get stuck.
-
 ## Table of Contents
 
 * Linux system and prerequisites
@@ -17,13 +15,6 @@ Eressea was designed to run on a UNIX system. While the code can also be built o
 
 If you are not already a Linux user, you will first need a machine. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use a free Ubuntu Linux instance from koding.com here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
 
-### Sign up for a koding.com account
-
-Go to [https://koding.com](https://koding.com "koding.com"), where you are given access to a free virtual machine in the cloud with an easy-to use web IDE. Note that with the free account, this virtual machine shuts down anytime you close your browser, so it's like a computer that is only on when you are using it, not a permanently running internet appliance.
-
-Once you have confirmed your email address, turn on the VM koding-vm-0, and after a few minutes you will see a screen like the one here:
-
-![The koding.com IDE](https://koding.com/a/site.landing/images/slideshow/ss-terminal.png)
 
 ### Installation prerequisites
 
