@@ -13,12 +13,12 @@
 
 Eressea was designed to run on a UNIX system. While the code can also be built on any other flavor of UNIX including OS X, as well as Windows, Linux is probably the easiest to use and most widely available operating system, and this guide will focus on that.
 
-If you are not already a Linux user, you will first need a machine. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use a free Ubuntu Linux instance from koding.com here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
+If you are not already a Linux user, you will first need a machine. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use Ubuntu Linux here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
 
 
 ### Installation prerequisites
 
-While you now have a fully functional Ubuntu 14.04 Linux, we need to install some extra packages in order to install Eressea. In the Terminal window on the bottom right of the screen, type the following commands:
+After you have a fully functional Ubuntu Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands:
 
 	sudo apt-get -y update
 	sudo apt-get -y install gcc make git cmake libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
@@ -32,10 +32,8 @@ Eressea is an open-source project hosted on the social coding site github. We ne
 
 	mkdir -p eressea/server
 	cd eressea
-	git clone https://github.com/eressea/server git
+	git clone https://github.com/eressea/server.git git
 	cd git
-
-Notice how the file browser on the left of your screen is now showing your new eressea directory and all the files you just checked out.
 
 ### Building and installing the code
 
@@ -46,7 +44,7 @@ The game is distributed as platform-independent source code, and we need to comp
 	s/cmake-init
 	s/build && s/runtests && s/install
 
-If all went well, you should now have a lot of files installed into the ~/eressea/server directory. If you like, you can use the file browser on the left side of the screen to explore.
+If all went well, you should now have a lot of files installed into the ~/eressea/server directory.
 
 ### Setting up the game rules
 
