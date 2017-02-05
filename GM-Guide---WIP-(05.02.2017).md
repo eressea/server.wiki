@@ -1,4 +1,4 @@
-# Manual for Game Masters (01.02.2017)
+# Manual for Game Masters 
 
 ## Table of Contents
 
@@ -13,12 +13,12 @@
 
 Eressea was designed to run on a UNIX system. While the code can also be built on any other flavor of UNIX including OS X, as well as Windows, Linux is probably the easiest to use and most widely available operating system, and this guide will focus on that.
 
-If you are not already a Linux user, you will first need a machine. You could rent a host, set up a virtual machine, or use a Raspberry Pi, and your mileage may vary only a little bit from what I am describing in this guide. I will use Ubuntu Linux here, because the steps should be easy to follow for anyone, and easy to adapt to your own situation if you choose to go another route.
+If you are not already a Linux user, you will first need a machine. If you have an old PC somewhere you can use it for example. Debian linux is for free and easy to install.
 
 
 ### Installation prerequisites
 
-After you have a fully functional Ubuntu Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands:
+After you have a fully functional Ubuntu or Debian Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands:
 
 	sudo apt-get -y update
 	sudo apt-get -y install gcc make git cmake libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
