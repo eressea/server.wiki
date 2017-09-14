@@ -53,13 +53,13 @@ The arguments for the setup scripts are somewhat important:
 2. Alternatively the long hand example below will allow you to manually create a data file
 3. Create “boilerplate.lua” with the following code:
 
-    local path = 'scripts'
+    local path = "scripts"
     if config.install then
-        path = config.install .. '/' .. path
+        path = config.install .. "/" .. path
     end
-    package.path = package.path .. ';' .. path .. '/?.lua;' .. path .. '/?/init.lua'
-    require 'eressea'
-    require 'eressea.xmlconf'
+    package.path = package.path .. ";" .. path .. "/?.lua;" .. path .. "/?/init.lua"
+    require "eressea"
+    require "eressea.xmlconf"
 
 4. Place “boilerplate.lua” in eressea/server/game-5/ folder where game-? matches s/setup #
 5. cd eressea/game-5
