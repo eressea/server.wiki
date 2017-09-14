@@ -54,11 +54,17 @@ The arguments for the setup scripts are somewhat important:
 3. Create “boilerplate.lua” with the following code:
 
     local path = "scripts"
+
     if config.install then
+
         path = config.install .. "/" .. path
+
     end
+
     package.path = package.path .. ";" .. path .. "/?.lua;" .. path .. "/?/init.lua"
+
     require "eressea"
+
     require "eressea.xmlconf"
 
 4. Place “boilerplate.lua” in eressea/server/game-5/ folder where game-? matches s/setup #
