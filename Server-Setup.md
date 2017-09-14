@@ -53,6 +53,7 @@ The arguments for the setup scripts are somewhat important:
 2. Alternatively the long hand example below will allow you to manually create a data file
 3. Create “boilerplate.lua” with the following code:
 
+
     local path = "scripts"
 
     if config.install then
@@ -154,3 +155,16 @@ The arguments for the setup scripts are somewhat important:
 23. After getting your first reports the orders would go into eressea/game-5/orders.0/
 24. The next orders will go into eressea/game-5/orders.2 and then orders.3, orders.4, etc.
 25. The order.$turn folders need to be manually created after each turn.
+
+
+
+
+abc
+
+    local path = "scripts"
+    if config.install then
+        path = config.install .. "/" .. path
+    end
+    package.path = package.path .. ";" .. path .. "/?.lua;" .. path .. "/?/init.lua"
+    require "eressea"
+    require "eressea.xmlconf"
