@@ -55,7 +55,7 @@ The arguments for the setup scripts are somewhat important:
 
     local path = 'scripts'
     if config.install then
-    path = config.install .. '/' .. path
+        path = config.install .. '/' .. path
     end
     package.path = package.path .. ';' .. path .. '/?.lua;' .. path .. '/?/init.lua'
     require 'eressea'
