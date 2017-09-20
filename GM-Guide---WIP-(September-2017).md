@@ -45,45 +45,28 @@ Eressea is an open-source project hosted on the social coding site github. We ne
 The game is distributed as platform-independent source code, and we need to compile it into an executable for our platform to make it usable:
 
 	cd ~/eressea/git
-	./configure
+	git submodule update --init
+        ln -sf conf/eressea.ini
+        s/cmake-init
 	s/build && s/runtests && s/install
 
 If all went well, you should now have a lot of files installed into the ~/eressea/server directory.
 
 ### Setting up the game rules
 
-Every game of Eressea needs a data file that contains the map data, player positions and complete state of the world. You can choose to run a single game world, or have multiple worlds side-by-side if you want to operate more than one game. Each game is defined by a set of rules, and there are currently two rulesets in the distribution, e2 and e3, which describe the rules for the original Eressea, or the E3 and Deveron game, respectively. As a starting point, you should probably copy one of them, and give it your own name. I recommend you try to avoid naming your game Eressea, as that name is already associated with my own games, and the name of the game system itself. For the purpose of this guide, I will name my game Arda, and want to copy the configuration from e3 to a directory a1:
-
-	cd ~/eressea/server/conf
-	cp -r e3 a1
-
-Now open `a1/config.json` in an editor ([3]). Let's make some modifications to the file:
-
-Find any lines that contain the name "Eressea", and change them to your game's name. Let's also change the game ID to 1, since this is the first (and so far only) game we want to host. Finally, look out for references to "e3" that you might have to change to a1:
-
-
-    "include": [
-        "keywords.json",
-        "calendar.json",
-        "prefixes.json",
-        "at/terrains.json"
-    ],
-
-...
-
-    "settings": {
-        "game.name" : "Arda",
-        "game.id" : 1,
-        "orders.default": "work",
-...
+Every game of Eressea needs a data file that contains the map data, player positions and complete state of the world. You can choose to run a single game world, or have multiple worlds side-by-side if you want to operate more than one game.
 
 The game data and all files for a world will reside in a per-game directory. Let's create it now:
 
 	cd ~/eressea/git
-	s/setup -g 1 -r a1
+	s/setup -g 1 -r e3
 	cd ../game-1
 
-We need one last piece of configuration: You must set the email and game name in `game-1/eressea.ini`. Open this file in an editor, find the `[game]` section and add the lines (change the values to match your email and game name)
+This tells the setup tool that we want to set the game "id" to 1, since this is the first (and so far only) game we want to host, and use the E3 rules. Each game is defined by a set of rules, and there are currently two rulesets in the distribution, e2 and e3, which describe the rules for the original Eressea, or the E3 and Deveron game, respectively.
+
+I recommend you try to avoid naming your game Eressea, as that name is already associated with my own games, and the name of the game system itself. Let's call our game "Arda".
+
+We need to set this and our email address by editing the file `game-1/eressea.ini`. Open this file in a text editor ([3]), find the `[game]` section and add these lines (change the values to match your email and game name):
 
     email = eressea-server@example.com
     name = Arda
@@ -92,8 +75,7 @@ You may also add a custom name for your "From" address:
 
     sender = Arda Server
 
-There are a lot of other moving pieces to the game that you could configure at this point, this JSON file and the XML files in `server/res` are pretty powerful, but I will not go into that here, since doing this right probably involves more familiarity with git and github.
-
+There are a lot of other moving pieces to the game that you could configure at this point, but we will defer this to the section "Changing the rules" below.
 
 #### A Note about Email
 
@@ -115,7 +97,7 @@ This will give you an interactive prompt, with a cursor prefixed by `E> `. Type 
 
 Now you see the (empty) map, and a cursor that you can use to navigate with the arrow keys. Notice the coordinates at the bottom left changing when you do so, select some regions with the space bar, and get a feel for how the hex layout of the map is represented in this textual representation.
 
-You can press 'f' to terraform the region under the cursor, or chain ';' and 'f' to terraform all currently selected regions at once. With just these tools and plenty of patience, you can build yourself a map.
+You can press 'f' to terraform the region under the cursor, or chain ';' and 'f' to terraform all currently selected regions at once, and 'Ctrl + b' creates a block of ocean regions. With just these tools and plenty of patience, you can build yourself a map.
 
 TODO: insert a link to advanced world generation and scripting here.
 
@@ -129,15 +111,13 @@ At this point, you should have an email address and a choice of playable race fo
 
 Whatever your choice, edit the file ~/eressea/game-1/newfactions so it contains one line for each player:
 
-	enno@hotmail.com elf de
-	foo@example.com orc en
+	enno@hotmail.com elf de 0 0 password1 0
+	foo@example.com orc en 0 0 password2 0
 	[...]
 
-At this time you are also choosing the language for the player's reports from either "de" for German or "en" for English.
+The entries, separated by one or more white space characters, are email, race, language, bonus, subscription, password, and alliance. You only need to set email, race, language, and password. The other columns have a special purpose that goes beyond this guide and may be left at 0. The language is either "de" for German or "en" for English. This file is read automatically when the game editor starts.
 
-Still in the editor, pressing "A" will create some new regions with random terrain for the players and seed each of them in an individual hex, with about 3 hexes per player. This creates a world where players need to explore to find their neighbors, rush to claim the land around them, and eventually fight to gain more.
-
-TODO: add link to a page explaining advanced selection methods for player placement.
+By pressing 's' you can now place a faction in the current region. The next time you press 's' places the second faction from the file, and so on.
 
 If you walk around the map with the cursor keys, you will see the player's units appear in the region info box on the right hand side of the editor. To find the hexes where players are, chain the keys 'h' and 'p' to highlight all player hexes.
 
@@ -147,8 +127,17 @@ Again, remember to save your world with F2 after players have been seeded, so yo
 
 Since you are not running your own mail server, but storing email on an external host, we are going to use fetchmail and procmail to retrieve and filter orders.
 
-	sudo apt-get install -y sendmail procmail fetchmail mailutils
+	sudo apt-get install -y sendmail procmail fetchmail mutt
 	echo "set askcc=False;" >> ~/.mailrc
+
+Configuration depends on your server. The best case is complete server with a domain name and static ip address. Configuring this is beyond the scope of this guide, but when it works, sending a mail is as simple as typing `echo "Mail body" | mutt -s "Subjectline" -- recipient@example.com`.
+
+If you just have a webhosting solution or use a public mail service like hotmail, gmail or gmx, you have to adapt the configuration files to tell the mail tools about your server.
+
+You need to edit ~/eressea/
+
+#### With your own mail server
+
 
 Check that sending email works by sending yourself a message from the command line:
 
@@ -169,11 +158,60 @@ TODO: how to compress reports and send email (steal from s/preview).
 
 ### Running the turn
 
-In an unattended server that is permanently connected to the internet, Eressea can run as an automatically scheduled cronjob. Since we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
+In an unattended server that is permanently connected to the internet, Eressea can run as an automatically scheduled cronjob. When we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
 
 	~/eressea/server/bin/run-eressea.cron 1
 
-This will run fetchmail one last time (TODO: is this true?), run the turn and create reports, compress them, and mail them to the players, all in one.
+This will run the turn and create reports, compress them, and mail them to the players, all in one.
+
+
+## Changing the rules
+
+If you want to make changes to the rules of the game, you should probably copy one of the existing rulesets, and give it your own name. Let's say we want to name our game Arda, give it the game id 2, and use the e2 rules as a base. We start by copying the configuration from e2 to a directory a1:
+
+	cd ~/eressea/server/conf
+	cp -r e2 a1
+
+Now open `a1/config.json` in a text editor. Find any lines that contain the name "Eressea", and change them to your game's name. Let's also change the game ID to 2. Finally, look out for references to "e2" that you might have to change to a1:
+
+
+    "include": [
+        "keywords.json",
+        "calendar.json",
+        "prefixes.json",
+        "a1/terrains.json"
+    ],
+
+...
+
+    "settings": {
+        "game.name" : "Arda",
+        "game.id" : 2,
+        "orders.default": "work",
+...
+
+You would now have to create the game directory with a modified command:
+
+	cd ~/eressea/git
+	s/setup -g 2 -r a1
+
+You should also edit `~/eressea/game-2/eressea.ini`. Make sure that it contains the following lines:
+
+    [game]
+    locales = de,en
+    id = 2
+    start = 0
+    email = yourserver@example.com
+    name = Arda
+
+    [lua]
+    install = /home/eressea/eressea-server/server
+    paths = /home/eressea/eressea-server/server/scripts:/home/eressea/eressea-server/server/lunit
+    rules = a1
+
+Be aware that settings in eressea.ini override those in conf/a1/config.json.
+
+You can now start changing the configuration files in server/conf/a1. This is beyond the scope of this guide, however.
 
 
 [1]: You can install the server anywhere you want, but we assume that it is in $HOME/eressea, i.e., in the subdirectory eressea of your home directory. It might be a good idea to create a separate user "eressea" for installing an running the server.
@@ -198,3 +236,4 @@ TODO:
    * template files
 
  - game name and Magellan
+
