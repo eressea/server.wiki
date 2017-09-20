@@ -111,11 +111,11 @@ At this point, you should have an email address and a choice of playable race fo
 
 Whatever your choice, edit the file ~/eressea/game-1/newfactions so it contains one line for each player:
 
-	enno@hotmail.com elf de 0 0 password1 0
-	foo@example.com orc en 0 0 password2 0
+	enno@hotmail.com elf de
+	foo@example.com orc en
 	[...]
 
-The entries, separated by one or more white space characters, are email, race, language, bonus, subscription, password, and alliance. You only need to set email, race, language, and password. The other columns have a special purpose that goes beyond this guide and may be left at 0. The language is either "de" for German or "en" for English. This file is read automatically when the game editor starts.
+The entries, separated by one or more white space characters, are email, race, and language. The language is either "de" for German or "en" for English. This file is read automatically when the game editor starts.
 
 By pressing 's' you can now place a faction in the current region. The next time you press 's' places the second faction from the file, and so on.
 
@@ -125,27 +125,21 @@ Again, remember to save your world with F2 after players have been seeded, so yo
 
 ### Mail handling
 
-Since you are not running your own mail server, but storing email on an external host, we are going to use fetchmail and procmail to retrieve and filter orders.
+We are going to use fetchmail and procmail to retrieve and filter orders, and mutt to send reports.
 
 	sudo apt-get install -y sendmail procmail fetchmail mutt
 	echo "set askcc=False;" >> ~/.mailrc
 
-Configuration depends on your server. The best case is complete server with a domain name and static ip address. Configuring this is beyond the scope of this guide, but when it works, sending a mail is as simple as typing `echo "Mail body" | mutt -s "Subjectline" -- recipient@example.com`.
+Configuration depends on your server. The best case is that you have a complete server with a domain name and static ip address. Configuring this is beyond the scope of this guide, but when it works, sending a mail is as simple as typing `echo "Mail body" | mutt -s "Subjectline" -- recipient@example.com`.
 
 If you just have a webhosting solution or use a public mail service like hotmail, gmail or gmx, you have to adapt the configuration files to tell the mail tools about your server.
 
-You need to edit ~/eressea/
-
-#### With your own mail server
-
+Go to `~/eressea/server/etc` and edit the files fetchmailrc, procmailrc, and muttrc.
 
 Check that sending email works by sending yourself a message from the command line:
 
-	echo "Hello World" | mail you@yourdomain.com -s "data backup" -A ~/eressea/game-1/data/0.dat -r arda-server@hotmail.com
+	echo "Hello World" | mutt  -s "testing" arda-server@example.com
 
-sudo apt-get -y install fetchmail procmail mutt
-
-TODO: fetchmailrc and procmailrc examples
 TODO: echeck, optional?
 
 ### Initial reports
@@ -164,6 +158,17 @@ In an unattended server that is permanently connected to the internet, Eressea c
 
 This will run the turn and create reports, compress them, and mail them to the players, all in one.
 
+### Getting mails
+
+TODO fetchmail and procmail
+
+### Running a turn
+
+TODO run-turn
+
+### Automated configuration
+
+TODO crontab
 
 ## Changing the rules
 
