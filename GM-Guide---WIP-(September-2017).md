@@ -140,6 +140,8 @@ Check that sending email works by sending yourself a message from the command li
 
 	echo "Hello World" | mutt  -s "testing" arda-server@example.com
 
+At this point you should also edit the files `server/etc/report-mail.*`. The content goes into the mail body of your report mails.
+
 TODO: echeck, optional?
 
 ### Initial reports
