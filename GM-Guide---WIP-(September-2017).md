@@ -124,12 +124,13 @@ If you walk around the map with the cursor keys, you will see the player's units
 
 Again, remember to save your world with F2 after players have been seeded, so you don't lose your work. Leave the editor with 'Q', then leave the interactive console with Ctrl-D to return to the terminal.
 
+TODO add starting equipment
+
 ### Mail handling
 
 We are going to use fetchmail and procmail to retrieve and filter orders, and mutt to send reports.
 
 	sudo apt-get install -y sendmail procmail fetchmail mutt
-	echo "set askcc=False;" >> ~/.mailrc
 
 Configuration depends on your server. The best case is that you have a complete server with a domain name and static ip address. Configuring this is beyond the scope of this guide, but when it works, sending a mail is as simple as typing `echo "Mail body" | mutt -s "Subjectline" -- recipient@example.com`.
 
@@ -152,23 +153,28 @@ Before your game starts, you have to send an initial set of reports to all of yo
 
 It's a good idea to verify that the report files have the correct server data. Check that the .cr files in reports have your server address as `;mailto` tag and "<game name> <game id> BEFEHLE" (or ORDERS) as `;mailcmd` tag.
    
-TODO: how to compress reports and send email (steal from s/preview).
+You can now send your reports to your players by executing
+
+    run-turn.sh -g 1 send
+
+This should send the zipped report files to all players.
+
+### Getting mails
+
+We will use fetchmail to retrieve your mails. Find the file `server/etc/fetchmailrc.template`, copy it to `server/etc/fetchmailrc` and open it in an editor. Adjust the server name, user name, and password to your data. `fetchmail` will use `procmail` to find order mails and store them in the game directory. Therefore, you should copy procmailrc.template to procmailrc and change the GAME_NAME variable to "Arda" and change the game id, if necessary. This will filter every mail with a subject like "Arda 1 BEFEHLE" and pass them to the orders-accept script.
+
+    fetchmail -d 300 -f ~/eressea-server/server/etc/fetchmailrc
+
+will start fetchmail in "daemon" mode, retrieving your mails every 5 minutes. To restart fetchmail after your server reboots, you can put it into your crontab, which is explained later.
 
 ### Running the turn
 
 In an unattended server that is permanently connected to the internet, Eressea can run as an automatically scheduled cronjob. When we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
 
-	~/eressea/server/bin/run-eressea.cron 1
+	cd ~/eressea/game-1
+        ./run-turn.sh -g 1 all
 
 This will run the turn and create reports, compress them, and mail them to the players, all in one.
-
-### Getting mails
-
-TODO fetchmail and procmail
-
-### Running a turn
-
-TODO run-turn
 
 ### Automated configuration
 
