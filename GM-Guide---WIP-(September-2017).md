@@ -169,7 +169,7 @@ will start fetchmail in "daemon" mode, retrieving your mails every 5 minutes. To
 
 ### Running the turn
 
-In an unattended server that is permanently connected to the internet, Eressea can run as an automatically scheduled cronjob. When we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
+In an unattended server that is permanently connected to the Internet, Eressea can run as an automatically scheduled cronjob. When we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
 
 	cd ~/eressea/game-1
         ./run-turn.sh -g 1 all
@@ -178,8 +178,39 @@ This will run the turn and create reports, compress them, and mail them to the p
 
 ### Automated configuration
 
-TODO crontab
-TODO echeck
+If your server is permanently connected to the Internet (you could do this with a Raspberry Pi, for example) you can configure your server to send order receipts, answer report requests and automagically evaluate turns at given times. You do this using a `cron` service.
+
+    crontab -e
+
+This will open an editor that edits your user's `crontab`, the table that tells cron what to do. There is a template in `server/etc`
+
+    # Crontab for Eressea server
+
+    # your regular environment variables are not visible by cron; adjust these value according to your system
+    # setting variables like this might not work for your crontab implementation; if this is the case, you could start a custom script here and set variables there
+    PATH=/home/eressea/bin:/opt/bin:/usr/local/bin:/usr/bin:/bin
+    ERESSEA=/home/eressea/eressea
+    FETCHMAILRC=/home/eressea/server/etc/fetchmailrc
+
+    # enables the game server
+    ENABLED=yes
+    # enables order confirmation
+    CONFIRM=yes
+
+    # m h  dom mon dow   command
+    # starts the fetchmail daemon; note that only one daemon process is permitted per user
+    00 *  * * *         [ -f $FETCHMAILRC ] && fetchmail --quit -d 300 -f $FETCHMAILRC >> $ERESSEA/server/fetchmail.log 2>&1
+
+    # run the server for game 1 at 9:15 pm every Saturday
+    15 21 * * Sat        [ "$ENABLED" = "yes" ] && $ERESSEA/server/bin/run-turn.sh -g 1 -v 3 all
+    # run order confirmation for game 1 every 5 minutes
+    */5 * * * *          [ "$CONFIRM" = "yes" ] && $ERESSEA/server/bin/orders.cron 1
+
+This example makes sure that the `fetchmail` daemon is running, starts the `orders.cron` script every 5 minutes to check for orders that have arrived and send confirmation emails, and finally runs the eressea server at 9:15 pm every Saturday.
+
+All you have to do is adjust the `ERESSEA` and `FETCHMAILRC` variables according to your system, set the game number(s) corresponding to your game(s) for the run-turn and orders.cron scripts. Refer to the crontab manual for an explanation of the timing options.
+
+To run a syntax checker like `echeck`, you have to configure it you need to set the `checker` option in the `game` section in your eressea.ini file to `/home/eressea/server/bin/checker.sh`. By default that script does nothing. To use [echeck](https://github.com/eressea/echeck), you first have to [install it](https://github.com/eressea/echeck). Then, set the `echeck_dir` variable in `checker.sh` to the path where echeck is installed and remove the `#` from the last line of the file. You also have to tell echeck which ruleset to use for your game by adding `rules=e3` bevor the echeck line.
 
 ## Changing the rules
 
@@ -236,20 +267,11 @@ You can now start changing the configuration files in server/conf/a1. This is be
 
 
 TODO: 
- - template files:
-   * eressea.ini?
-   * procmail
-   * fetchmail
-   * muttrc
-
- - python library
-
  - backup script 
 
- - run-eressea.cron and ENABLED=yes  
+ - (run-eressea.cron and ENABLED=yes)
 
  - Upgrading
    * template files
 
  - game name and Magellan
-
