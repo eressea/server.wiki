@@ -2,31 +2,30 @@
 
 ## Table of Contents
 
-* Linux system and prerequisites
 * Installing the server
-* Creating a new game
+* Setting up your game
+* Creating the world
 * Mail handling
 * Initial reports
 * Running the turn
+* Automated configuration
+* Changing the Rules
 
-## Linux system and prerequisites
+## Installing the server
+
+### Linux system and prerequisites
 
 Eressea was designed to run on a UNIX system. While the code can also be built on any other flavor of UNIX including OS X, as well as Windows, Linux is probably the easiest to use and most widely available operating system, and this guide will focus on that.
 
-If you are not already a Linux user, you will first need a machine. If you have an old PC somewhere you can use it for example. Debian linux is for free and easy to install.
+If you are not already a Linux user, you will first need a machine. If you have an old PC somewhere you can use it for example. Debian or Ubuntu linux are for free and easy to install.
 
-
-### Installation prerequisites
-
-After you have a fully functional Ubuntu or Debian Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands ([1]):
+After you have a fully functional Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands ([1]):
 
 	sudo apt-get -y update
 	sudo apt-get -y install gcc make git cmake libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev 
 	echo export ERESSEA=~/eressea >> .bash_aliases
 	echo export LANG=en_US.UTF-8 >> .bash_aliases
 	source .bash_aliases
-
-
 
 ### Checking out the code
 
@@ -52,7 +51,7 @@ The game is distributed as platform-independent source code, and we need to comp
 
 If all went well, you should now have a lot of files installed into the ~/eressea/server directory.
 
-### Setting up the game rules
+## Setting up Your Game
 
 Every game of Eressea needs a data file that contains the map data, player positions and complete state of the world. You can choose to run a single game world, or have multiple worlds side-by-side if you want to operate more than one game.
 
@@ -77,13 +76,13 @@ You may also add a custom name for your "From" address:
 
 There are a lot of other moving pieces to the game that you could configure at this point, but we will defer this to the section "Changing the rules" below.
 
-#### A Note about Email
+### A Note about Email
 
 Notice that I've replaced the email address of the server with a custom one. I recommend using an account on an external mail server that has POP3 or IMAP support. If you have a small domain somewhere that comes with a limited number of mail boxes, using one of those works great, too. You could of course run your own mail server, but since that is a lot of hassle, and this machine is not permanently on the Internet, I would advise against it and definitely won't go into it. I would also advise against using your private email address. You may get a lot of Spam and, more seriously, your provider or other institutions might even block you, because they mistake the report mails as Spam. 
 
-See the section later in this document for how to set up email handling for the game.
+See the section later in this document for how to set up automatic email handling for the game.
 
-### Creating the world
+## Creating the world
 
 The next step is to create a map for your world. There are several ways to do this, but the most straightforward is to edit the map by hand using the built-in editor. To run it, first start the game in interactive mode:
 
@@ -106,7 +105,7 @@ Press F2 to save your world to a file. Since we are in turn 0, you should call i
 
 TODO: insert link to advanced editor commands here.
 
-#### Adding Players
+### Adding Players
 
 At this point, you should have an email address and a choice of playable race for each of your players, and you'll want to seed them on the map so your game can get started. There are several schools of thoughts for the best methods of placement, I personally like putting multiple factions in the same starting hex to encourage cooperation early on, but some GMs prefer to liberally scatter factions across the entire world to encourage exploration first.
 
@@ -126,7 +125,7 @@ Again, remember to save your world with F2 after players have been seeded, so yo
 
 TODO add starting equipment
 
-### Mail handling
+## Mail handling
 
 We are going to use fetchmail and procmail to retrieve and filter orders, and mutt to send reports.
 
@@ -144,7 +143,7 @@ Check that sending email works by sending yourself a message from the command li
 
 At this point you should also edit the files `server/etc/report-mail.*`. The content goes into the mail body of your report mails.
 
-### Initial reports
+## Initial reports
 
 Before your game starts, you have to send an initial set of reports to all of your players. These can be generated using the run-turn script:
 
@@ -167,7 +166,7 @@ We will use fetchmail to retrieve your mails. Find the file `server/etc/fetchmai
 
 will start fetchmail in "daemon" mode, retrieving your mails every 5 minutes. To restart fetchmail after your server reboots, you can put it into your crontab, which is explained later.
 
-### Running the turn
+## Running the turn
 
 In an unattended server that is permanently connected to the Internet, Eressea can run as an automatically scheduled cronjob. When we are using a virtual machine that's only online whenever we use it, starting this job manually is the best solution. To run a turn for game 1, type:
 
@@ -176,7 +175,7 @@ In an unattended server that is permanently connected to the Internet, Eressea c
 
 This will run the turn and create reports, compress them, and mail them to the players, all in one.
 
-### Automated configuration
+## Automated configuration
 
 If your server is permanently connected to the Internet (you could do this with a Raspberry Pi, for example) you can configure your server to send order receipts, answer report requests and automagically evaluate turns at given times. You do this using a `cron` service.
 
