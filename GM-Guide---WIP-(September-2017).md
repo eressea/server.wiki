@@ -145,6 +145,8 @@ At this point you should also edit the files `server/etc/report-mail.*`. The con
 
 ## Initial reports
 
+> This section is wrong and needs to be rewritten. It mentions a run-turn.sh script that does not exist in the repository.
+
 Before your game starts, you have to send an initial set of reports to all of your players. These can be generated using the run-turn script:
 
 	cd ~/eressea/game-1
