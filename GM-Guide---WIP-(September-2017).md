@@ -129,7 +129,7 @@ TODO add starting equipment
 
 We are going to use fetchmail and procmail to retrieve and filter orders, and mutt to send reports.
 
-	sudo apt-get install -y sendmail procmail fetchmail mutt
+	sudo apt-get install -y sendmail procmail fetchmail mutt libsasl2-modules zip
 
 Configuration depends on your server. The best case is that you have a complete server with a domain name and static ip address. Configuring this is beyond the scope of this guide, but when it works, sending a mail is as simple as typing `echo "Mail body" | mutt -s "Subjectline" -- recipient@example.com`.
 
