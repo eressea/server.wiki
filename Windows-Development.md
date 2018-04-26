@@ -9,6 +9,10 @@ First up, make sure you have the following software installed. This is the setup
 * [Github for Windows](http://windows.github.com/)
 * [Lua for Windows](http://code.google.com/p/luaforwindows/)
 
+## Expat
+
+In the future, I plan to use expat instead of libxml. I am currently using the download from [Sourceforge](https://sourceforge.net/projects/expat/files/expat_win32/2.2.5/) for this, and have installed them to the C:\Users\Enno\Documents\Eressea\dependencies-win32 directory.
+
 ## CMake Configuration
 
 * CMAKE_MODULE_PATH PATH C:/Users/Enno/Documents/Eressea/server/cmake/Modules
