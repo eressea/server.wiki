@@ -8,6 +8,7 @@ First up, make sure you have the following software installed. This is the setup
 * [CMake 2.8](http://www.cmake.org/cmake/resources/software.html)
 * [Github for Windows](http://windows.github.com/)
 * [Lua for Windows](http://code.google.com/p/luaforwindows/)
+* For [libxml2, tolua, pdcurses, sqlite3](https://github.com/eressea/dependencies-win32) we use custom static binaries that work with Visual Studio.
 
 ## Expat
 
