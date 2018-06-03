@@ -6,7 +6,7 @@ This repository contains the server that runs the Eressea Play-by-Email game.
 
 Eressea depends on a number of external libraries. On Ubuntu, this is the apt-get command you need to install all of them:
 
-    sudo apt-get install git cmake gcc make libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
+    sudo apt-get install git cmake gcc make libexpat1-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev
 
 # How to check out and build the server
 
