@@ -8,11 +8,8 @@ First up, make sure you have the following software installed. This is the setup
 * [CMake](http://www.cmake.org/cmake/resources/software.html)
 * [Github for Windows](http://windows.github.com/)
 * [Lua for Windows](http://code.google.com/p/luaforwindows/)
-* For [libxml2, tolua, pdcurses, sqlite3](https://github.com/eressea/dependencies-win32) we use custom static binaries that work with Visual Studio.
-
-## Expat
-
-In the future, I plan to use expat instead of libxml. I am currently using the download from [Sourceforge](https://sourceforge.net/projects/expat/files/expat_win32/2.2.5/) for this, and have installed them to the C:\Users\Enno\Documents\Eressea\dependencies-win32 directory.
+* For [tolua, pdcurses, sqlite3](https://github.com/eressea/dependencies-win32) we use custom static binaries that work with Visual Studio.
+* Download Expat from (https://sourceforge.net/projects/expat/files/expat_win32/2.2.5/) and install it to the dependencies-win32 Folder.
 
 ## CMake Configuration
 
