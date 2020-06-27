@@ -12,9 +12,10 @@ Eressea depends on a number of external libraries. On Ubuntu, this is the apt-ge
 
 This repository relies heavily on the use of submodules, and it pulls in most of the code from those. The build system being used is cmake, which can create Makefiles on Unix, or Visual Studio project files on Windows. Here's how you clone and build the source on Ubuntu:
 
-    git clone --recursive git://github.com/eressea/server.git
-    cd server
+    git clone --recursive git://github.com/eressea/server.git source
+    cd source
+    git submodule update --init
     s/cmake-init
     s/build
 
-If you got this far and all went well, you have built a server (it is linked from the `game` subdirectory), and it will have passed some basic functionality tests.
+If you got this far and all went well, you have built the server, and it will have passed some basic functionality tests.
