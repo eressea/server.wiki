@@ -1,4 +1,4 @@
-These instructions are for an Ubuntu Linux system. See the [GM Guide] for setting up the server and game creation basics.
+These instructions are for an Ubuntu Linux system. See the [[GM Guide]] for setting up the server and game creation basics.
 
 ## Compile Code
 
