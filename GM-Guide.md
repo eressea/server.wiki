@@ -1,4 +1,4 @@
-# Manual for Game Masters 
+# Manual for Game Masters -- WIP (September 2017)
 
 ## Table of Contents
 
