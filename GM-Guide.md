@@ -22,7 +22,7 @@ If you are not already a Linux user, you will first need a machine. If you have 
 After you have a fully functional Linux, you need to install some extra packages in order to install Eressea. In the Terminal window, type the following commands ([1]):
 
 	sudo apt-get -y update
-	sudo apt-get -y install gcc make git cmake libxml2-dev liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev 
+	sudo apt-get -y install gcc make git cmake liblua5.2-dev libtolua-dev libncurses5-dev libsqlite3-dev libexpat1-dev
 	echo export ERESSEA=~/eressea >> .bash_aliases
 	echo export LANG=en_US.UTF-8 >> .bash_aliases
 	source .bash_aliases
