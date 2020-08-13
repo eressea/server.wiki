@@ -101,7 +101,7 @@ You can press 'f' to terraform the region under the cursor, or chain ';' and 'f'
 TODO: insert a link to advanced world generation and scripting here.
 TODO: create torus
 
-Press F2 to save your world to a file. Since we are in turn 0, you should call it "1.dat". It will be stored in the ~/eressea/game-1/data/ directory, and each future turn will produce a new file.
+Press F2 to save your world to a file. Since we are in turn 0, you should call it "1.dat". It will be stored in the ~/eressea/game-1/data/ directory, and each future turn will produce a new file. Press 'Q' to exit the editor.
 
 TODO: insert link to advanced editor commands here.
 
