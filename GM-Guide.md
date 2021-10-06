@@ -87,7 +87,7 @@ See the section later in this document for how to set up automatic email handlin
 The next step is to create a map for your world. There are several ways to do this, but the most straightforward is to edit the map by hand using the built-in editor. To run it, first start the game in interactive mode:
 
 	cd ~/eressea/game-1
-	./eressea
+	./eressea -t 1
 
 This will give you an interactive prompt, with a cursor prefixed by `E> `. Type the following commands at the prompt to start the editor:
 	
