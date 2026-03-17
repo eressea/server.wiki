@@ -1,6 +1,6 @@
 ## What you need
 
-1. The server, compiled and installed in `~/eressea/server` with the `s/install` script.
+1. The server, compiled and [installed](Server-Setup) in `~/eressea/server` with the `s/install` script.
 2. A game directory like `~/eressea/game-1`, created with the `s/setup` script.
 3. A number of players with their email address and choice of race.
 
