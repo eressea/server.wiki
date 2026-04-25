@@ -28,3 +28,8 @@ Edit the resulting file orders.0 to your liking. To run a turn, you can use the 
 eressea run-turn.lua -t0
 ```
 This runs the game on the 0.dat file with the orders.0 input, and produced 1.dat and new reports.
+
+To view or edit the map after your first turn, start the GM Tool, again with a built-in script:
+```
+eressea map.lua -t0
+```
