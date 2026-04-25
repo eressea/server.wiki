@@ -1,4 +1,4 @@
-# Sample game using docker
+# Sample game using Docker
 
 Download [sample.zip](https://www.eressea.kn-bremen.de/eressea/sample.zip) and unpack it, for example in /home/enno/eressea.
 
@@ -23,4 +23,8 @@ cd ~/eressea/sample
 cat reports/0-*.txt > orders.0
 ```
 
-Edit the resulting file orders.0 to your liking.
+Edit the resulting file orders.0 to your liking. To run a turn, you can use the built-in script run-turn.lua:
+```
+eressea run-turn.lua -t0
+```
+This runs the game on the 0.dat file with the orders.0 input, and produced 1.dat and new reports.
