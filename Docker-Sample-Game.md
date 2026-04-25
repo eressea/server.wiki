@@ -8,7 +8,7 @@ There are also two custom scripts, newgame.lua and export.lua, that create our w
 Notably, there is no data/ directory with a world yet. Let's create that now:
 ```
 # create an alias for convenience:
-alias eressea='docker run -e TERM -v $HOME/eressea/sample:/data -ti ghcr.io/eressea/server:latest'
+alias eressea='docker run --user $(id -u):$(id -g) -e TERM -v $HOME/eressea/sample:/data -ti ghcr.io/eressea/server:latest'
 # create the new game:
 eressea newgame.lua
 # export the world we created:
